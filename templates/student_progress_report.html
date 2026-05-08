@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% block title %}Student Progress Report | School Management System{% endblock %}
+{% block content %}
+<div class="flex min-h-[80vh] items-center justify-center bg-gradient-to-br from-blue-50 via-white to-sky-100 py-8">
+  <div class="w-full max-w-4xl bg-white/90 rounded-2xl shadow-2xl border-2 border-sky-200">
+    <div class="bg-gradient-to-r from-sky-500 to-blue-500 text-white text-center text-2xl font-bold py-4 rounded-t-2xl shadow flex justify-between items-center px-6">
+      <span class="flex items-center gap-2"><span class="text-3xl">📊</span> Student Progress Report</span>
+      <a href="/student-dashboard" class="text-white bg-sky-600 hover:bg-sky-700 px-4 py-1 rounded-lg font-semibold text-base transition flex items-center gap-1"><span>←</span> Back to Dashboard</a>
+    </div>
+    <div class="p-6 divide-y divide-sky-100">
+      {% if progress_summary %}
+      <!-- Student Info -->
+      <div class="pb-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border-2 border-sky-200 rounded-xl shadow p-4">
+          <h4 class="text-lg font-bold mb-3 text-sky-700">Student Information</h4>
+          <div class="mb-2"><span class="font-semibold">Name:</span> <span class="font-bold">{{ student.name }}</span></div>
+          <div class="mb-2"><span class="font-semibold">Roll No:</span> <span class="font-bold">{{ student.roll_no }}</span></div>
+          <div class="mb-2"><span class="font-semibold">Student ID:</span> <span class="font-bold text-sky-500">{{ student.student_id }}</span></div>
+          <div class="mb-2"><span class="font-semibold">Class:</span> <span class="font-bold">{{ student.student_class }}</span></div>
+          <div class="mb-2"><span class="font-semibold">Subject Count:</span> <span class="font-bold">{{ progress_summary.subject_count }} subjects</span></div>
+          <div><span class="font-semibold">Status:</span> <span class="font-bold text-green-600">{{ student.status|title }}</span></div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-xl p-4 text-center">
+            <span class="font-bold text-sky-600">Overall Average</span><br>
+            <span class="text-2xl font-bold">{{ progress_summary.overall_average }}%</span>
+          </div>
+          <div class="bg-green-50 border-2 border-green-200 rounded-xl p-4 text-center">
+            <span class="font-bold text-green-600">Best Performance</span><br>
+            <span class="text-2xl font-bold">{{ progress_summary.best_exam or 'N/A' }}</span>
+          </div>
+          <div class="bg-yellow-50 border-2 border-yellow-200 rounded-xl p-4 text-center">
+            <span class="font-bold text-yellow-600">Needs Improvement</span><br>
+            <span class="text-2xl font-bold">{{ progress_summary.needs_improvement|length }} exams</span>
+          </div>
+          <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-4 text-center">
+            <span class="font-bold text-blue-600">Total Exams</span><br>
+            <span class="text-2xl font-bold">{{ progress_summary.exam_results|length }}</span>
+          </div>
+        </div>
+      </div>
+      <!-- Exam-wise Performance -->
+      <div class="py-6">
+        <h4 class="text-lg font-bold mb-2 text-sky-700 flex items-center gap-2"><span>📈</span> Exam-wise Performance Analysis</h4>
+        <div class="overflow-x-auto">
+          <table class="min-w-full bg-white rounded-xl shadow mt-2">
+            <thead class="bg-sky-100 text-sky-700">
+              <tr>
+                <th class="px-4 py-2">Exam Type</th>
+                <th class="px-4 py-2 text-center">Total Marks</th>
+                <th class="px-4 py-2 text-center">Max Marks</th>
+                <th class="px-4 py-2 text-center">Percentage</th>
+                <th class="px-4 py-2 text-center">Grade</th>
+                <th class="px-4 py-2 text-center">Status</th>
+                <th class="px-4 py-2 text-center">Missing Subjects</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for exam_type, data in progress_summary.exam_results.items() %}
+              <tr class="even:bg-sky-50">
+                <td class="px-4 py-2 font-semibold">{{ exam_type }}</td>
+                <td class="px-4 py-2 text-center">{{ data.total_marks }}</td>
+                <td class="px-4 py-2 text-center">{{ data.max_marks }}</td>
+                <td class="px-4 py-2 text-center">
+                  <span class="font-bold {% if data.percentage >= 90 %}text-green-600{% elif data.percentage >= 80 %}text-sky-600{% elif data.percentage >= 70 %}text-yellow-600{% elif data.percentage >= 60 %}text-gray-600{% else %}text-red-600{% endif %}">{{ data.percentage }}%</span>
+                </td>
+                <td class="px-4 py-2 text-center">
+                  {% if data.percentage >= 90 %}
+                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded-lg font-bold">A+</span>
+                  {% elif data.percentage >= 80 %}
+                    <span class="bg-sky-100 text-sky-700 px-2 py-1 rounded-lg font-bold">A</span>
+                  {% elif data.percentage >= 70 %}
+                    <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-lg font-bold">B</span>
+                  {% elif data.percentage >= 60 %}
+                    <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded-lg font-bold">C</span>
+                  {% else %}
+                    <span class="bg-red-100 text-red-700 px-2 py-1 rounded-lg font-bold">D</span>
+                  {% endif %}
+                </td>
+                <td class="px-4 py-2 text-center">
+                  {% if data.percentage >= 80 %}
+                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded-lg font-bold">Excellent</span>
+                  {% elif data.percentage >= 60 %}
+                    <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-lg font-bold">Good</span>
+                  {% else %}
+                    <span class="bg-red-100 text-red-700 px-2 py-1 rounded-lg font-bold">Needs Improvement</span>
+                  {% endif %}
+                </td>
+                <td class="px-4 py-2 text-center">
+                  {% if data.missing_subjects %}
+                    <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-lg font-bold">{{ data.missing_subjects|length }}</span>
+                  {% else %}
+                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded-lg font-bold">Complete</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Recommendations -->
+      {% if progress_summary.needs_improvement %}
+      <div class="py-6">
+        <h4 class="text-lg font-bold mb-2 text-yellow-700 flex items-center gap-2"><span>💡</span> Areas for Improvement</h4>
+        <div class="mb-2 bg-yellow-100 border border-yellow-300 text-yellow-700 px-4 py-2 rounded-lg text-sm">
+          <strong>Exams that need attention:</strong>
+          <ul class="list-disc pl-6">
+            {% for exam in progress_summary.needs_improvement %}
+            <li>{{ exam }} - Current performance is below 60%</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="bg-blue-100 border border-blue-300 text-blue-700 px-4 py-2 rounded-lg text-sm mt-2">
+          <strong>Recommendations:</strong>
+          <ul class="list-disc pl-6 mt-1">
+            <li>Focus on subjects with lower marks</li>
+            <li>Seek help from teachers for difficult topics</li>
+            <li>Practice regularly and review previous exams</li>
+            <li>Maintain consistent study schedule</li>
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+      {% else %}
+      <div class="py-6">
+        <div class="bg-yellow-100 border border-yellow-300 text-yellow-700 px-4 py-2 rounded-lg text-center">
+          <span>⚠️ No progress data available for this student. Please ensure marks have been entered for various exam types.</span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} 

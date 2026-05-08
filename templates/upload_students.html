@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}Bulk Upload Students{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2">
+  <div class="w-full max-w-2xl bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border-2 border-blue-200 p-8">
+    <h2 class="text-3xl font-bold text-blue-700 mb-2 flex items-center gap-2">
+      <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+      Bulk Upload Students
+    </h2>
+    <p class="text-gray-600 mb-6">Easily add multiple students at once using a CSV or Excel file.</p>
+
+    <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-xl mb-6">
+      <div class="font-semibold text-blue-700 mb-1 flex items-center gap-2">
+        <svg class="h-5 w-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+        Instructions
+      </div>
+      <ul class="list-disc list-inside text-blue-800 text-sm">
+        <li>File must contain: <code>name</code>, <code>roll_no</code>, <code>student_class</code>, <code>password</code></li>
+        <li>Max file size: 16MB | Formats: CSV, XLSX, XLS</li>
+        <li><a href="/admin/download-template" class="text-blue-600 underline font-semibold">Download CSV template</a></li>
+      </ul>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" id="uploadForm" class="space-y-5">
+      <div>
+        <label for="file" class="block font-semibold text-gray-700 mb-1">Select File</label>
+        <input type="file" id="file" name="file" accept=".csv,.xlsx,.xls" required
+          class="block w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition">
+        <span class="text-xs text-gray-500">Choose a CSV or Excel file to upload</span>
+      </div>
+      <div>
+        <label for="default_class" class="block font-semibold text-gray-700 mb-1">Class (optional, overrides file)</label>
+        <select id="default_class" name="default_class" onchange="toggleCustomClassInput()"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition">
+          <option value="">Use class from file</option>
+          {% for c in all_classes %}
+            <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+          <option value="custom">Other / Custom...</option>
+        </select>
+        <input type="text" id="custom_class_input" name="custom_class_input" placeholder="Enter custom class name (e.g., 12G)"
+          class="w-full border border-gray-300 rounded-lg px-4 py-2 mt-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition"
+          style="display:none;">
+        <span class="text-xs text-gray-500">If selected, this class will be used for all students (overrides file data)</span>
+      </div>
+      <div>
+        <label class="inline-flex items-center">
+          <input type="checkbox" id="generate_passwords" name="generate_passwords"
+            class="form-checkbox rounded text-blue-600 focus:ring-blue-400">
+          <span class="ml-2 text-gray-700">Generate random passwords (overrides file passwords)</span>
+        </label>
+      </div>
+      <div class="flex gap-3">
+        <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded-xl shadow transition-all duration-150 text-lg flex items-center justify-center gap-2" id="uploadBtn">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+          Upload Students
+        </button>
+        <a href="/admin-dashboard" class="flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 rounded-xl shadow transition-all duration-150 text-lg flex items-center justify-center gap-2">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+          Back to Dashboard
+        </a>
+      </div>
+    </form>
+
+    <div id="progressContainer" class="mt-4 hidden">
+      <div class="w-full bg-gray-200 rounded-full h-3">
+        <div class="bg-blue-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <small class="text-gray-500">Processing file...</small>
+    </div>
+
+    {% if results %}
+    <div class="mt-6">
+      <h5 class="font-bold text-blue-700 mb-2 flex items-center gap-2">
+        <svg class="h-5 w-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+        Upload Results
+      </h5>
+      {% if results.success_count > 0 %}
+      <div class="bg-green-100 text-green-800 rounded-lg px-4 py-2 mb-2 flex items-center gap-2">
+        <svg class="h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+        Successfully uploaded {{ results.success_count }} students
+      </div>
+      {% endif %}
+      {% if results.error_count > 0 %}
+      <div class="bg-yellow-100 text-yellow-800 rounded-lg px-4 py-2 mb-2 flex items-center gap-2">
+        <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+        {{ results.error_count }} students had errors
+      </div>
+      {% endif %}
+      {% if results.errors %}
+      <div class="bg-red-100 text-red-800 rounded-lg px-4 py-2 mb-2">
+        <div class="font-semibold mb-1 flex items-center gap-2">
+          <svg class="h-5 w-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+          Errors:
+        </div>
+        <ul class="list-disc list-inside text-sm">
+          {% for error in results.errors %}
+          <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if results.success_students %}
+      <div class="overflow-x-auto mt-4 rounded-lg border border-gray-200 bg-white">
+        <table class="min-w-full text-base text-gray-800">
+          <thead class="bg-blue-100">
+            <tr>
+              <th class="px-4 py-2 text-left font-bold">Name</th>
+              <th class="px-4 py-2 text-left font-bold">Student ID</th>
+              <th class="px-4 py-2 text-left font-bold">Roll No</th>
+              <th class="px-4 py-2 text-left font-bold">Class</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for student in results.success_students %}
+            <tr class="even:bg-blue-50 hover:bg-blue-100 transition-all">
+              <td class="px-4 py-2">{{ student.name }}</td>
+              <td class="px-4 py-2"><code>{{ student.student_id }}</code></td>
+              <td class="px-4 py-2">{{ student.roll_no }}</td>
+              <td class="px-4 py-2">{{ student.student_class }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function toggleCustomClassInput() {
+  var select = document.getElementById('default_class');
+  var customInput = document.getElementById('custom_class_input');
+  if (select.value === 'custom') {
+    customInput.style.display = 'block';
+    customInput.required = true;
+  } else {
+    customInput.style.display = 'none';
+    customInput.required = false;
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  // Progress bar simulation
+  const form = document.getElementById('uploadForm');
+  const fileInput = document.getElementById('file');
+  const uploadBtn = document.getElementById('uploadBtn');
+  const progressContainer = document.getElementById('progressContainer');
+  const progressBar = progressContainer.querySelector('div.bg-blue-500');
+
+  fileInput.addEventListener('change', function() {
+    const file = this.files[0];
+    if (file) {
+      const allowedTypes = ['.csv', '.xlsx', '.xls'];
+      const fileName = file.name.toLowerCase();
+      const isValidType = allowedTypes.some(type => fileName.endsWith(type));
+      if (!isValidType) {
+        alert('Please select a valid file type (CSV, XLSX, or XLS)');
+        this.value = '';
+        return;
+      }
+      const maxSize = 16 * 1024 * 1024; // 16MB
+      if (file.size > maxSize) {
+        alert('File size must be less than 16MB');
+        this.value = '';
+        return;
+      }
+    }
+  });
+
+  form.addEventListener('submit', function(e) {
+    const file = fileInput.files[0];
+    if (!file) {
+      e.preventDefault();
+      alert('Please select a file to upload');
+      return;
+    }
+    uploadBtn.disabled = true;
+    uploadBtn.innerHTML = '<svg class="h-5 w-5 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg> Uploading...';
+    progressContainer.classList.remove('hidden');
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+      progress += Math.random() * 15;
+      if (progress > 90) progress = 90;
+      progressBar.style.width = progress + '%';
+    }, 200);
+    form.dataset.progressInterval = progressInterval;
+  });
+});
+</script>
+{% endblock %} 

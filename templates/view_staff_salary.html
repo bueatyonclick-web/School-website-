@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}View Staff Salary | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[60vh] bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2 flex flex-col items-center">
+  <div class="w-full max-w-7xl bg-white rounded-2xl border-2 border-blue-200 shadow-2xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-500 px-8 py-6">
+      <h2 class="text-2xl md:text-3xl font-bold text-white text-center flex items-center gap-2 justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 01.88 7.88M8 7a4 4 0 00-.88 7.88" /></svg>
+        Staff Salary Records
+      </h2>
+    </div>
+    <div class="p-8">
+      <form method="get" class="flex flex-col md:flex-row md:items-end gap-4 mb-8">
+        <div class="flex-1">
+          <label for="staff_id" class="block text-gray-700 font-semibold mb-1">Staff</label>
+          <select id="staff_id" name="staff_id" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            <option value="">All Staff</option>
+            {% for s in staff_list %}
+              <option value="{{ s.id }}" {% if selected_staff_id and selected_staff_id == s.id %}selected{% endif %}>{{ s.name }} ({{ s.role }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="month" class="block text-gray-700 font-semibold mb-1">Month</label>
+          <input type="text" id="month" name="month" value="{{ selected_month or '' }}" placeholder="e.g. 06" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" />
+        </div>
+        <div>
+          <label for="year" class="block text-gray-700 font-semibold mb-1">Year</label>
+          <input type="number" id="year" name="year" value="{{ selected_year or '' }}" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" />
+        </div>
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2 rounded-lg shadow transition-all duration-200 text-lg transform hover:scale-105 hover:shadow-xl focus:scale-105 focus:shadow-xl">Filter</button>
+      </form>
+      {% if selected_month and selected_year and (not selected_staff_id) %}
+      <form method="post" action="/admin/generate-all-staff-salary" class="mb-6">
+        <input type="hidden" name="month" value="{{ selected_month }}">
+        <input type="hidden" name="year" value="{{ selected_year }}">
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-2 rounded-lg shadow transition-all duration-200 text-lg transform hover:scale-105 hover:shadow-xl focus:scale-105 focus:shadow-xl">Generate All Salaries for {{ selected_month }}/{{ selected_year }}</button>
+      </form>
+      {% endif %}
+      {% if selected_staff_id and selected_month and selected_year and salary_records|length == 0 %}
+      <form method="post" action="/admin/generate-staff-salary" class="mb-6">
+        <input type="hidden" name="staff_id" value="{{ selected_staff_id }}">
+        <input type="hidden" name="month" value="{{ selected_month }}">
+        <input type="hidden" name="year" value="{{ selected_year }}">
+        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-2 rounded-lg shadow transition-all duration-200 text-lg transform hover:scale-105 hover:shadow-xl focus:scale-105 focus:shadow-xl">Generate Salary for Selected Staff & Month</button>
+      </form>
+      {% endif %}
+      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+        <table class="min-w-full text-base text-gray-800 text-center">
+          <thead class="bg-blue-100">
+            <tr>
+              <th class="px-4 py-3 font-bold">Staff</th>
+              <th class="px-4 py-3 font-bold">Month</th>
+              <th class="px-4 py-3 font-bold">Year</th>
+              <th class="px-4 py-3 font-bold">Base Salary</th>
+              <th class="px-4 py-3 font-bold">Working Days</th>
+              <th class="px-4 py-3 font-bold">Present</th>
+              <th class="px-4 py-3 font-bold">Absent</th>
+              <th class="px-4 py-3 font-bold">Leave</th>
+              <th class="px-4 py-3 font-bold">Holiday</th>
+              <th class="px-4 py-3 font-bold">Net Salary</th>
+              <th class="px-4 py-3 font-bold">Status</th>
+              <th class="px-4 py-3 font-bold">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in salary_records %}
+            <tr class="even:bg-blue-50 hover:bg-blue-100 transition-all">
+              <td class="px-4 py-3">{{ r.staff.name }} ({{ r.staff.role }})</td>
+              <td class="px-4 py-3">{{ r.month }}</td>
+              <td class="px-4 py-3">{{ r.year }}</td>
+              <td class="px-4 py-3">₹{{ '%.2f'|format(r.base_salary) }}</td>
+              <td class="px-4 py-3">{{ r.working_days }}</td>
+              <td class="px-4 py-3">{{ r.present_days }}</td>
+              <td class="px-4 py-3">{{ r.absent_days }}</td>
+              <td class="px-4 py-3">{{ r.leave_days }}</td>
+              <td class="px-4 py-3">{{ r.holiday_days }}</td>
+              <td class="px-4 py-3">₹{{ '%.2f'|format(r.net_salary) }}</td>
+              <td class="px-4 py-3">
+                {% if r.status == 'Paid' %}
+                  <span class="inline-block bg-green-200 text-green-800 rounded px-3 py-1 text-xs font-semibold">Paid</span>
+                {% else %}
+                  <span class="inline-block bg-red-200 text-red-800 rounded px-3 py-1 text-xs font-semibold">Unpaid</span>
+                {% endif %}
+              </td>
+              <td class="px-4 py-3">
+                {% if r.status == 'Unpaid' %}
+                <form method="post" action="/admin/pay-staff-salary/{{ r.id }}" class="inline-block">
+                  <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-semibold shadow transition-all duration-150">Pay</button>
+                </form>
+                {% else %}
+                <span class="text-green-600 font-bold">—</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | School Management System{% endblock %}
+{% block content %}
+<div class="flex min-h-[80vh] items-center justify-center bg-gradient-to-br from-blue-50 via-white to-sky-100 py-8">
+  <div class="w-full max-w-lg bg-white/90 rounded-2xl shadow-2xl border-2 border-sky-200">
+    <div class="bg-gradient-to-r from-sky-500 to-blue-500 text-white text-center text-2xl font-bold py-4 rounded-t-2xl shadow">Admin Menu</div>
+    <div class="divide-y divide-sky-100">
+      <!-- Student Management -->
+      <div>
+        <div class="bg-sky-50 text-sky-700 font-semibold text-center py-2 rounded-t-xl">Student Management</div>
+        <a href="/admin/add-student" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>👤</span> Add Student</a>
+        <a href="/admin/view-students" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>👥</span> View Students</a>
+        <a href="/admin/upload-students" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>⬆️</span> Bulk Upload Students (CSV/Excel)</a>
+        <a href="/admin/download-template" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>⬇️</span> Download CSV Template</a>
+        <a href="/admin/add-fee" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>💲</span> Add Student Fee Details</a>
+        <a href="/admin/promote-students" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>⏫</span> Promote Students</a>
+        <a href="/admin/graduate-students" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>🎓</span> Graduate Students</a>
+      </div>
+      <!-- Teacher & Subject Management -->
+      <div>
+        <div class="bg-sky-50 text-sky-700 font-semibold text-center py-2">Teacher & Subject Management</div>
+        <a href="/admin/view-teachers" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>👨‍🏫</span> View Teachers</a>
+        <a href="/admin/add-exam-type" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>📝</span> Add Exam Type</a>
+        <a href="/admin/view-exam-types" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>📋</span> View Exam Types</a>
+      </div>
+      <!-- Staff Management -->
+      <div>
+        <div class="bg-sky-50 text-sky-700 font-semibold text-center py-2">Staff Management</div>
+        <a href="/admin/staff" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>🧑‍💼</span> Manage Staff</a>
+        <a href="/admin/holidays" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>📅</span> Manage Holidays</a>
+        <a href="/admin/staff-attendance" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>✅</span> Staff Attendance Calendar</a>
+        <a href="/admin/staff-salary" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>💰</span> View Staff Salary</a>
+        <a href="/admin/teacher-attendance-log" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>🗓️</span> Teacher Attendance Log</a>
+      </div>
+      <!-- Academic & Performance -->
+      <div>
+        <div class="bg-sky-50 text-sky-700 font-semibold text-center py-2">Academic & Performance</div>
+        <a href="/admin/set-total-fee" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>💵</span> Set Total Fee</a>
+        <a href="/admin/view-topper-data" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>🏆</span> View Topper Data</a>
+        <a href="/admin/class-ranks" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>🔢</span> Class-wise Ranks</a>
+        <a href="/admin/class-percentages" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>📈</span> Class Percentage Analysis</a>
+      </div>
+      <!-- Finance & Reports -->
+      <div>
+        <div class="bg-sky-50 text-sky-700 font-semibold text-center py-2">Finance & Reports</div>
+        <a href="/admin/payment-status" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>💳</span> Payment Status Report</a>
+        <a href="/admin/export-students" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>📤</span> Export Students Data</a>
+        <a href="/admin/export-history" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>🕒</span> Export History</a>
+      </div>
+      <!-- Student Credentials -->
+      <div>
+        <div class="bg-sky-50 text-sky-700 font-semibold text-center py-2">Student Credentials</div>
+        <a href="/admin/view-student-credentials" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>🔑</span> View Student Credentials</a>
+      </div>
+      <!-- Attendance Management -->
+      <div>
+        <div class="bg-sky-50 text-sky-700 font-semibold text-center py-2">Attendance Management</div>
+        <a href="/attendance/class-report" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>📊</span> Class Attendance Report</a>
+        <a href="/admin/class-coordinators" class="flex items-center gap-2 px-6 py-3 hover:bg-sky-100 transition"><span>👩‍🏫</span> Assign Class Coordinators</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Payment Status | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[60vh] bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2 flex flex-col items-center">
+  <div class="w-full max-w-5xl bg-white rounded-2xl border-2 border-blue-200 shadow-2xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-500 px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+        Payment Status
+      </h2>
+      <a href="/admin-dashboard" class="bg-white hover:bg-blue-100 text-blue-700 font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">Back to Dashboard</a>
+    </div>
+    <div class="p-8">
+      <div class="flex flex-wrap gap-2 mb-6 justify-center">
+        {% for c in classes %}
+          <a href="{{ url_for('payment_status', class=c, academic_year=selected_year) }}" class="px-5 py-2 rounded-xl font-semibold shadow transition-all duration-150 text-lg border-2 border-blue-400 bg-white hover:bg-blue-100 text-blue-700 {% if selected_class == c %}!bg-blue-600 !text-white{% endif %}">
+            <span class="mr-2">🏷️</span> {{ c }}
+          </a>
+        {% endfor %}
+      </div>
+      {% if selected_class %}
+      <form method="get" class="flex flex-col md:flex-row md:items-end gap-4 mb-8" id="filterForm">
+        <input type="hidden" name="class" value="{{ selected_class }}">
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1">Academic Year</label>
+          <select name="academic_year" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" onchange="this.form.submit()">
+            {% for y in academic_years %}
+              <option value="{{ y }}" {% if selected_year == y %}selected{% endif %}>{{ y }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="block text-gray-700 font-semibold mb-1">Filter</label>
+          <select name="filter" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" onchange="this.form.submit()">
+            <option value="All" {% if filter_status == 'All' %}selected{% endif %}>All</option>
+            <option value="Paid" {% if filter_status == 'Paid' %}selected{% endif %}>Paid</option>
+            <option value="Due" {% if filter_status == 'Due' %}selected{% endif %}>Due</option>
+          </select>
+        </div>
+        <div class="md:ml-4">
+          <a href="{{ url_for('download_fees_csv', class=selected_class, filter=filter_status) }}" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg w-full">Download CSV</a>
+        </div>
+      </form>
+      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white animate-fade-in">
+        <table class="min-w-full text-base text-gray-800">
+          <thead class="bg-blue-100">
+            <tr>
+              <th class="px-4 py-3 text-left font-bold">Name</th>
+              <th class="px-4 py-3 text-left font-bold">Roll No</th>
+              <th class="px-4 py-3 text-left font-bold">Total Fee</th>
+              <th class="px-4 py-3 text-left font-bold">Paid Fee</th>
+              <th class="px-4 py-3 text-left font-bold">Due Fee</th>
+              <th class="px-4 py-3 text-left font-bold">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in student_fees %}
+              {% set s = item.student %}
+              {% set fee = item.fee %}
+              {% if fee %}
+                {% if filter_status == 'All' or (filter_status == 'Paid' and fee.payment_status == 'Paid') or (filter_status == 'Due' and fee.payment_status != 'Paid') %}
+                <tr class="transition-all even:bg-blue-50 hover:bg-blue-100 {% if fee.due_fee > 0 %}bg-red-100{% elif fee.payment_status == 'Partial' %}bg-yellow-100{% elif fee.payment_status == 'Paid' %}bg-green-100{% endif %}">
+                  <td class="px-4 py-3">{{ s.name }}</td>
+                  <td class="px-4 py-3">{{ s.roll_no }}</td>
+                  <td class="px-4 py-3">₹{{ "{:,}".format(fee.total_fee) }}</td>
+                  <td class="px-4 py-3">₹{{ "{:,}".format(fee.paid_fee) }}</td>
+                  <td class="px-4 py-3">₹{{ "{:,}".format(fee.due_fee) }}</td>
+                  <td class="px-4 py-3">
+                    {% if fee.payment_status == 'Paid' %}
+                      <span class="inline-block px-3 py-1 rounded-full bg-green-600 text-white font-bold animate-fade-in">Paid</span>
+                    {% elif fee.payment_status == 'Partial' %}
+                      <span class="inline-block px-3 py-1 rounded-full bg-yellow-500 text-white font-bold animate-fade-in">Partial</span>
+                    {% else %}
+                      <span class="inline-block px-3 py-1 rounded-full bg-red-500 text-white font-bold animate-fade-in">Unpaid</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="flex justify-center items-center h-32">
+        <div class="bg-blue-100 text-blue-700 px-6 py-4 rounded-xl shadow text-lg font-semibold flex items-center gap-2 animate-fade-in">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+          Select a class to view payment status.
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} 

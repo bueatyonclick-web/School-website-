@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Streams | School Management System{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2>All Streams</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">Streams in Use (from Students)</div>
+                <ul class="list-group list-group-flush">
+                    {% for stream in streams_in_use %}
+                        <li class="list-group-item">{{ stream }}</li>
+                    {% else %}
+                        <li class="list-group-item text-muted">No streams found in use.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">Defined Streams (System)</div>
+                <ul class="list-group list-group-flush">
+                    {% for stream in defined_streams %}
+                        <li class="list-group-item">{{ stream }}</li>
+                    {% else %}
+                        <li class="list-group-item text-muted">No defined streams.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

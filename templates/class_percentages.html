@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% block title %}Class Percentages | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[60vh] bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2 flex flex-col items-center">
+  <div class="w-full max-w-6xl bg-white rounded-2xl border-2 border-blue-200 shadow-2xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-500 px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2a4 4 0 014-4h3m4 0V7a2 2 0 00-2-2h-7a2 2 0 00-2 2v4" /></svg>
+          Class Percentage Analysis
+        </h2>
+        <p class="text-blue-100 mt-1">View detailed percentage analysis for each class and exam type</p>
+      </div>
+      <div class="flex gap-2">
+        <a href="/admin-dashboard" class="bg-white hover:bg-blue-100 text-blue-700 font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">Back to Dashboard</a>
+        {% if selected_class and selected_exam %}
+        <a href="/admin/download-class-percentages?class={{ selected_class }}&exam_type={{ selected_exam }}{% if selected_month %}&month={{ selected_month }}{% endif %}{% if selected_week %}&week={{ selected_week }}{% endif %}" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">Download CSV</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="p-8">
+      <!-- Filters -->
+      <form method="GET" class="flex flex-col md:flex-row md:items-end gap-4 mb-8" id="filterForm">
+        <div>
+          <label for="class" class="block text-gray-700 font-semibold mb-1">Class</label>
+          <select class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" id="class" name="class" required>
+            <option value="">Select Class</option>
+            {% for c in classes %}
+            <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="exam_type" class="block text-gray-700 font-semibold mb-1">Exam Type</label>
+          <select class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" id="exam_type" name="exam_type" required>
+            <option value="">Select Exam Type</option>
+            {% for et in exam_types %}
+            <option value="{{ et.name }}" {% if selected_exam == et.name %}selected{% endif %}>{{ et.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="month" class="block text-gray-700 font-semibold mb-1">Month</label>
+          <select class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" id="month" name="month">
+            <option value="">All Months</option>
+            {% set month_names = ['January','February','March','April','May','June','July','August','September','October','November','December'] %}
+            {% for i in range(1, 13) %}
+              {% set val = '2025-' + '{:02d}'.format(i) %}
+              <option value="{{ val }}" {% if selected_month == val %}selected{% endif %}>{{ month_names[i-1] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="week" class="block text-gray-700 font-semibold mb-1">Week</label>
+          <select class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" id="week" name="week">
+            <option value="">All Weeks</option>
+            {% for w in ['2025-W01','2025-W02','2025-W03','2025-W04','2025-W05','2025-W06','2025-W07','2025-W08','2025-W09','2025-W10','2025-W11','2025-W12'] %}
+            <option value="{{ w }}" {% if selected_week == w %}selected{% endif %}>{{ w }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="md:ml-4">
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg w-full">Analyze</button>
+        </div>
+      </form>
+      <!-- Results -->
+      {% if selected_class and selected_exam and class_percentages %}
+      <div class="mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+          <div class="bg-gradient-to-br from-blue-500 to-blue-400 text-white rounded-xl shadow p-6 flex flex-col items-center animate-fade-in">
+            <div class="text-lg font-semibold mb-1">Average Percentage</div>
+            <div class="text-3xl font-bold">{{ "%.2f"|format((class_percentages|map(attribute='percentage')|sum) / (class_percentages|length)) }}%</div>
+          </div>
+          <div class="bg-gradient-to-br from-green-500 to-green-400 text-white rounded-xl shadow p-6 flex flex-col items-center animate-fade-in">
+            <div class="text-lg font-semibold mb-1">Highest Percentage</div>
+            <div class="text-3xl font-bold">{{ "%.2f"|format(class_percentages|map(attribute='percentage')|max) }}%</div>
+          </div>
+          <div class="bg-gradient-to-br from-yellow-400 to-yellow-300 text-white rounded-xl shadow p-6 flex flex-col items-center animate-fade-in">
+            <div class="text-lg font-semibold mb-1">Lowest Percentage</div>
+            <div class="text-3xl font-bold">{{ "%.2f"|format(class_percentages|map(attribute='percentage')|min) }}%</div>
+          </div>
+          <div class="bg-gradient-to-br from-indigo-500 to-indigo-400 text-white rounded-xl shadow p-6 flex flex-col items-center animate-fade-in">
+            <div class="text-lg font-semibold mb-1">Students Above 80%</div>
+            <div class="text-3xl font-bold">{{ class_percentages|selectattr('percentage', '>=', 80)|list|length }}</div>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white animate-fade-in">
+          <table class="min-w-full text-base text-gray-800">
+            <thead class="bg-blue-100">
+              <tr>
+                <th class="px-4 py-3 text-left font-bold">Rank</th>
+                <th class="px-4 py-3 text-left font-bold">Student Name</th>
+                <th class="px-4 py-3 text-left font-bold">Roll No</th>
+                <th class="px-4 py-3 text-left font-bold">Total Marks</th>
+                <th class="px-4 py-3 text-left font-bold">Max Marks</th>
+                <th class="px-4 py-3 text-left font-bold">Percentage</th>
+                <th class="px-4 py-3 text-left font-bold">Subject Count</th>
+                <th class="px-4 py-3 text-left font-bold">Grade</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for data in class_percentages %}
+              <tr class="even:bg-blue-50 hover:bg-blue-100 transition-all">
+                <td class="px-4 py-3 font-bold">{{ loop.index }}</td>
+                <td class="px-4 py-3">
+                  <a href="/admin/student-progress/{{ data.student.id }}" class="text-blue-700 hover:underline font-semibold">{{ data.student.name }}</a>
+                </td>
+                <td class="px-4 py-3">{{ data.student.roll_no }}</td>
+                <td class="px-4 py-3">{{ data.total_marks }}</td>
+                <td class="px-4 py-3">{{ data.max_marks }}</td>
+                <td class="px-4 py-3">
+                  <span class="inline-block px-3 py-1 rounded-full font-bold text-white animate-fade-in
+                    {% if data.percentage >= 90 %}bg-green-600
+                    {% elif data.percentage >= 80 %}bg-blue-500
+                    {% elif data.percentage >= 70 %}bg-yellow-500
+                    {% elif data.percentage >= 60 %}bg-indigo-500
+                    {% else %}bg-red-500{% endif %}">
+                    {{ data.percentage }}%
+                  </span>
+                </td>
+                <td class="px-4 py-3">{{ data.subject_count }}</td>
+                <td class="px-4 py-3">
+                  {% if data.percentage >= 90 %}
+                    <span class="inline-block px-3 py-1 rounded-full bg-green-600 text-white font-bold animate-fade-in">A+</span>
+                  {% elif data.percentage >= 80 %}
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-500 text-white font-bold animate-fade-in">A</span>
+                  {% elif data.percentage >= 70 %}
+                    <span class="inline-block px-3 py-1 rounded-full bg-yellow-500 text-white font-bold animate-fade-in">B</span>
+                  {% elif data.percentage >= 60 %}
+                    <span class="inline-block px-3 py-1 rounded-full bg-indigo-500 text-white font-bold animate-fade-in">C</span>
+                  {% else %}
+                    <span class="inline-block px-3 py-1 rounded-full bg-red-500 text-white font-bold animate-fade-in">D</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% elif selected_class and selected_exam %}
+      <div class="flex justify-center items-center h-32">
+        <div class="bg-blue-100 text-blue-700 px-6 py-4 rounded-xl shadow text-lg font-semibold flex items-center gap-2 animate-fade-in">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+          No data found for {{ selected_class }} - {{ selected_exam }}{% if selected_month %} ({{ selected_month }}){% endif %}{% if selected_week %} ({{ selected_week }}){% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} 

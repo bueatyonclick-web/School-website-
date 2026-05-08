@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Graduate Students | School Management System{% endblock %}
+{% block content %}
+<div class="flex justify-center items-center min-h-[60vh] px-2 py-8">
+  <div class="w-full max-w-3xl bg-white rounded-2xl shadow-xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-500 px-6 py-5">
+      <h2 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m0 0H6m6 0h6" /></svg>
+        Graduate (Pass Out) Class 12 Students
+      </h2>
+    </div>
+    <div class="p-6">
+      {% if students %}
+      <form method="post">
+        <div class="overflow-x-auto rounded-lg border border-gray-200 mb-4">
+          <table class="min-w-full text-sm text-gray-700">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-2 text-left font-semibold">Student Name</th>
+                <th class="px-4 py-2 text-left font-semibold">Roll No</th>
+                <th class="px-4 py-2 text-left font-semibold">Class</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in students %}
+              <tr class="even:bg-gray-50">
+                <td class="px-4 py-2">{{ s.name }}</td>
+                <td class="px-4 py-2">{{ s.roll_no }}</td>
+                <td class="px-4 py-2">{{ s.student_class }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <button type="submit" class="w-full md:w-auto bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-2 rounded-lg shadow transition-all duration-150" onclick="return confirm('Are you sure you want to graduate these students? This will delete their records permanently. Export data first if needed!');">
+          Graduate & Permanently Delete All
+        </button>
+        <div class="text-sm text-red-600 mt-3 font-medium">
+          ⚠️ Warning: This will <span class="font-bold">permanently delete</span> all Class 12 students and their related data. Export data before proceeding.
+        </div>
+      </form>
+      {% else %}
+        <div class="bg-blue-50 border border-blue-200 text-blue-700 rounded-lg px-4 py-4 text-center">
+          No active Class 12 students to graduate.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} 

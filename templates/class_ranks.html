@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% block title %}Class-wise Ranks | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[60vh] bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2 flex flex-col items-center">
+  <div class="w-full max-w-5xl bg-white rounded-2xl border-2 border-blue-200 shadow-2xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-500 px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+        Class-wise Ranks
+      </h2>
+      <div class="flex gap-2">
+        <a href="/admin-dashboard" class="bg-white hover:bg-blue-100 text-blue-700 font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">Back to Dashboard</a>
+        {% if selected_class and class_ranks %}
+        <a href="/admin/download-class-ranks?class={{ selected_class }}{% if selected_exam_type %}&exam_type={{ selected_exam_type }}{% endif %}{% if selected_month %}&month={{ selected_month }}{% endif %}" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">Download CSV</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="p-8">
+      <!-- Filters -->
+      <form method="get" class="flex flex-col md:flex-row md:items-end gap-4 mb-8" id="filterForm">
+        <div>
+          <label for="academicYearSelect" class="block text-gray-700 font-semibold mb-1">Academic Year</label>
+          <select id="academicYearSelect" name="academic_year" onchange="document.getElementById('filterForm').submit()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            {% for year in academic_years %}
+              <option value="{{ year }}" {% if selected_academic_year == year %}selected{% endif %}>{{ year }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="classSelect" class="block text-gray-700 font-semibold mb-1">Class</label>
+          <select id="classSelect" name="class" onchange="document.getElementById('filterForm').submit()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            <option value="">Select Class</option>
+            {% for c in classes %}
+              <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="examTypeSelect" class="block text-gray-700 font-semibold mb-1">Exam Type</label>
+          <select id="examTypeSelect" name="exam_type" onchange="toggleMonthDropdown(); document.getElementById('filterForm').submit()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            {% for et in exam_types %}
+              <option value="{{ et }}" {% if selected_exam_type == et %}selected{% endif %}>{{ et }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div id="monthDropdown" style="display: none;">
+          <label for="monthSelect" class="block text-gray-700 font-semibold mb-1">Month</label>
+          <select id="monthSelect" name="month" onchange="document.getElementById('filterForm').submit()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            <option value="">All Months</option>
+            {% set month_names = ['January','February','March','April','May','June','July','August','September','October','November','December'] %}
+            {% for m in month_names %}
+              <option value="{{ m }}" {% if selected_month == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </form>
+      <script>
+      function toggleMonthDropdown() {
+        var examType = document.getElementById('examTypeSelect').value;
+        var monthDiv = document.getElementById('monthDropdown');
+        if (examType && examType.toLowerCase() === 'monthly') {
+          monthDiv.style.display = '';
+        } else {
+          monthDiv.style.display = 'none';
+          document.getElementById('monthSelect').value = '';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+        toggleMonthDropdown();
+      });
+      </script>
+      {% if selected_class and class_ranks %}
+      <div class="mt-8">
+        <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white animate-fade-in">
+          <table class="min-w-full text-base text-gray-800">
+            <thead class="bg-blue-100">
+              <tr>
+                <th class="px-4 py-3 text-left font-bold">Rank</th>
+                <th class="px-4 py-3 text-left font-bold">Name</th>
+                <th class="px-4 py-3 text-left font-bold">Percentage</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% if class_ranks[0].ranks and class_ranks[0].ranks|length > 0 %}
+                {% for s in class_ranks[0].ranks %}
+                <tr class="even:bg-blue-50 hover:bg-blue-100 transition-all">
+                  <td class="px-4 py-3 font-bold">{{ s.rank }}</td>
+                  <td class="px-4 py-3">{{ s.name }}</td>
+                  <td class="px-4 py-3">
+                    <span class="inline-block px-3 py-1 rounded-full font-bold text-white animate-fade-in
+                      {% if s.percent is not none %}
+                        {% if s.percent >= 90 %}bg-green-600
+                        {% elif s.percent >= 80 %}bg-blue-500
+                        {% elif s.percent >= 70 %}bg-yellow-500
+                        {% elif s.percent >= 60 %}bg-indigo-500
+                        {% else %}bg-red-500{% endif %}
+                      {% else %}bg-gray-400{% endif %}">
+                      {% if s.percent is not none %}{{ s.percent }}%{% else %}N/A{% endif %}
+                    </span>
+                  </td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="3" class="text-center py-6 text-blue-700 font-semibold bg-blue-50">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+                    No data available for the selected filter.
+                  </td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% elif selected_class %}
+      <div class="flex justify-center items-center h-32">
+        <div class="bg-blue-100 text-blue-700 px-6 py-4 rounded-xl shadow text-lg font-semibold flex items-center gap-2 animate-fade-in">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+          No data found for {{ selected_class }}{% if selected_exam_type %} - {{ selected_exam_type }}{% endif %}{% if selected_month %} ({{ selected_month }}){% endif %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} 

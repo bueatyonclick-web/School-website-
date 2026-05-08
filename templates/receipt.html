@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Payment Receipt | School Management System{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg">
+            <div class="card-body">
+                <h2 class="mb-4 text-center">Payment Receipt</h2>
+                <div class="mb-3">
+                    <strong>Name:</strong> {{ student.name }}<br>
+                    <strong>Class:</strong> {{ student.student_class }}<br>
+                    <strong>Roll Number:</strong> {{ student.roll_no }}
+                </div>
+                <ul class="list-group mb-3">
+                    <li class="list-group-item">Total Fee: ₹{{ fee.total_fee }}</li>
+                    <li class="list-group-item">Paid Fee: ₹{{ fee.paid_fee }}</li>
+                    <li class="list-group-item">Due Fee: ₹{{ fee.due_fee }}</li>
+                    <li class="list-group-item">Status: {{ fee.payment_status }}</li>
+                </ul>
+                <div class="alert alert-success">This is your official payment receipt.</div>
+                <a href="/student-dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

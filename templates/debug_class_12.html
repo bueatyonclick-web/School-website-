@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+{% block title %}Class 12 Debug | School Management System{% endblock %}
+{% block content %}
+<div class="container my-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="glass-card p-4">
+                <h2 class="text-center mb-4">
+                    <i class="bi bi-bug me-2"></i>Class 12 Student Filtering Debug
+                </h2>
+                
+                <!-- Summary Statistics -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ analysis.total_students }}</h5>
+                                <p class="card-text">Total Students</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ analysis.active_students }}</h5>
+                                <p class="card-text">Active Students</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ analysis.class_12_students }}</h5>
+                                <p class="card-text">Class 12 Students</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ analysis.active_class_12_students|length }}</h5>
+                                <p class="card-text">Active Class 12</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- All Class Values -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="bi bi-list me-2"></i>All Class Values in Database</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for class_name in analysis.all_classes|sort %}
+                            <div class="col-md-3 mb-2">
+                                <span class="badge {% if '12' in class_name %}bg-success{% else %}bg-secondary{% endif %}">
+                                    {{ class_name }}
+                                </span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class 12 Variations -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="bi bi-search me-2"></i>Class 12 Variations Found</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if analysis.class_12_variations %}
+                            {% for class_name in analysis.class_12_variations|sort %}
+                            <span class="badge bg-success me-2 mb-2">{{ class_name }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle me-2"></i>No Class 12 variations found!
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Active Class 12 Students -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="bi bi-people me-2"></i>Active Class 12 Students (Manual Check)</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if analysis.active_class_12_students %}
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Student Class</th>
+                                            <th>Current Class</th>
+                                            <th>Status</th>
+                                            <th>Reason</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for student in analysis.active_class_12_students %}
+                                        <tr>
+                                            <td>{{ student.id }}</td>
+                                            <td>{{ student.name }}</td>
+                                            <td><code>{{ student.student_class }}</code></td>
+                                            <td><code>{{ student.current_class }}</code></td>
+                                            <td><span class="badge bg-success">{{ student.status }}</span></td>
+                                            <td><small>{{ student.reason }}</small></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle me-2"></i>No active Class 12 students found!
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Query Results -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="bi bi-database me-2"></i>Database Query Results</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if analysis.query_results %}
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Name</th>
+                                            <th>Student Class</th>
+                                            <th>Current Class</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for student in analysis.query_results %}
+                                        <tr>
+                                            <td>{{ student.id }}</td>
+                                            <td>{{ student.name }}</td>
+                                            <td><code>{{ student.student_class }}</code></td>
+                                            <td><code>{{ student.current_class }}</code></td>
+                                            <td><span class="badge bg-success">{{ student.status }}</span></td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-danger">
+                                <i class="bi bi-x-circle me-2"></i>Database query returned no results!
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-lightbulb me-2"></i>Recommendations</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% if analysis.class_12_variations %}
+                                <li class="list-group-item">
+                                    <i class="bi bi-check-circle text-success me-2"></i>
+                                    Class 12 variations found: {{ analysis.class_12_variations|join(', ') }}
+                                </li>
+                            {% else %}
+                                <li class="list-group-item">
+                                    <i class="bi bi-exclamation-triangle text-warning me-2"></i>
+                                    No Class 12 variations found. Check if students are actually in Class 12.
+                                </li>
+                            {% endif %}
+                            
+                            {% if analysis.active_class_12_students %}
+                                <li class="list-group-item">
+                                    <i class="bi bi-check-circle text-success me-2"></i>
+                                    Found {{ analysis.active_class_12_students|length }} active Class 12 students manually.
+                                </li>
+                            {% else %}
+                                <li class="list-group-item">
+                                    <i class="bi bi-exclamation-triangle text-warning me-2"></i>
+                                    No active Class 12 students found manually.
+                                </li>
+                            {% endif %}
+                            
+                            {% if analysis.query_results %}
+                                <li class="list-group-item">
+                                    <i class="bi bi-check-circle text-success me-2"></i>
+                                    Database query working correctly.
+                                </li>
+                            {% else %}
+                                <li class="list-group-item">
+                                    <i class="bi bi-x-circle text-danger me-2"></i>
+                                    Database query not returning expected results. Check query logic.
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <a href="/admin/graduate-students" class="btn btn-primary me-2">
+                        <i class="bi bi-mortarboard me-2"></i>Go to Graduate Students
+                    </a>
+                    <a href="/admin-dashboard" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

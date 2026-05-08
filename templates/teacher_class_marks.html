@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Class Marks | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2">
+  <div class="w-full max-w-5xl bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border-2 border-blue-200 p-8">
+    <h2 class="text-3xl font-bold text-blue-700 mb-6 flex items-center gap-2">
+      <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+      Class Marks for {{ assigned_class }}
+    </h2>
+    <a href="/teacher-dashboard" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg flex items-center gap-2 mb-6">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+      Back to Dashboard
+    </a>
+    <form method="get" class="flex flex-wrap gap-4 items-end mb-8 bg-blue-50 rounded-xl p-4 shadow" id="classMarksForm">
+      <div>
+        <label for="examTypeSelect" class="block font-semibold text-gray-700 mb-1">Exam Type</label>
+        <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="examTypeSelect" name="exam_type" onchange="toggleMonthDropdown(); this.form.submit();">
+          {% for et in exam_types %}
+            <option value="{{ et }}" {% if selected_exam == et %}selected{% endif %}>{{ et }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div id="monthDropdown" style="display: none;">
+        <label for="monthSelect" class="block font-semibold text-gray-700 mb-1">Month</label>
+        <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="monthSelect" name="month" onchange="this.form.submit()">
+          {% for m in months %}
+            <option value="{{ m }}" {% if selected_month == m %}selected{% endif %}>{{ m }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </form>
+    {% if not_coordinator %}
+      <div class="bg-yellow-100 text-yellow-800 rounded-lg px-4 py-2 font-semibold flex items-center gap-2">
+        <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+        You are not the class coordinator for this class. Access denied.
+      </div>
+    {% else %}
+    <script>
+      function toggleMonthDropdown() {
+        var examType = document.getElementById('examTypeSelect').value;
+        var monthDropdown = document.getElementById('monthDropdown');
+        if (examType === 'Monthly') {
+          monthDropdown.style.display = '';
+        } else {
+          monthDropdown.style.display = 'none';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+        toggleMonthDropdown();
+      });
+    </script>
+    <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+      <table class="min-w-full text-base text-gray-800">
+        <thead class="bg-green-100">
+          <tr>
+            <th class="px-4 py-2 text-left font-bold">Student Name</th>
+            <th class="px-4 py-2 text-left font-bold">Roll No</th>
+            {% for subj in subjects %}
+              <th class="px-4 py-2 text-left font-bold">{{ subj }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in marks_table %}
+          <tr class="even:bg-green-50 hover:bg-green-100 transition-all">
+            <td class="px-4 py-2">{{ row.student.name }}</td>
+            <td class="px-4 py-2">{{ row.student.roll_no }}</td>
+            {% for subj in subjects %}
+              <td class="px-4 py-2">{{ row.marks[subj] if row.marks[subj] != '' else 'N/A' }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %} 

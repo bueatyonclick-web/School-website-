@@ -1,0 +1,31 @@
+{% if not classes %}
+<div class="alert alert-warning">No class fee data available.</div>
+{% else %}
+<div class="row justify-content-center mb-3">
+  <div class="col-md-8">
+    <form method="get" class="d-flex align-items-center gap-2">
+      <label for="classSelect" class="form-label mb-0">Select Class</label>
+      <select class="form-select w-auto" id="classSelect" name="class" onchange="this.form.submit()">
+        <option value="">-- Select Class --</option>
+        {% for c in classes %}
+          <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+</div>
+{% if selected_class and fee %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card border-info shadow-sm">
+      <div class="card-header bg-info text-white fw-bold">Fee Details for {{ selected_class }}</div>
+      <div class="card-body text-center">
+        <h4>Total Fee: <span class="text-success">₹{{ fee.total_fee }}</span></h4>
+      </div>
+    </div>
+  </div>
+</div>
+{% elif selected_class %}
+<div class="alert alert-danger text-center">No fee data found for {{ selected_class }}.</div>
+{% endif %}
+{% endif %} 

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Management System - Shri Astha school</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <!-- AOS.js -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <style>
+    body {
+      font-family: 'Poppins', 'Nunito', 'Open Sans', sans-serif;
+      background: #f8fafc;
+    }
+    .navbar-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .active-link {
+      color: #0ea5e9 !important;
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-fill-color: transparent;
+      position: relative;
+    }
+    .active-link::after {
+      content: '';
+      display: block;
+      margin: 0 auto;
+      width: 80%;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+      margin-top: 2px;
+      transition: width 0.3s;
+    }
+    @keyframes heroZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    .animate-hero-zoom {
+      animation: heroZoom 10s ease-in-out forwards;
+    }
+    .hero-wrap {
+      background-image: url('hero.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100vw;
+      min-height: 500px;
+      overflow: hidden;
+    }
+    /* Hero Section Modern Styles */
+    #hero {
+      min-height: 80vh;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      outline: none;
+      box-shadow: 0 4px 24px 0 rgba(56,189,248,0.15);
+      transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%);
+      transform: scale(1.05);
+      box-shadow: 0 8px 32px 0 rgba(56,189,248,0.25);
+    }
+  </style>
+</head>
+<body class="text-gray-700">
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar-sticky w-full px-6 py-4 flex justify-between items-center shadow-sm bg-white/70 backdrop-blur-md rounded-b-2xl border-b border-sky-100 drop-shadow-lg">
+    <div class="flex items-center gap-2">
+      <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f393.svg" alt="School Logo" class="h-10 w-10 mr-1 rounded-full bg-white shadow border-2 border-sky-200 p-1">
+      <span class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-blue-400 to-sky-400 tracking-wide">Shri Astha School</span>
+    </div>
+    <ul class="hidden md:flex gap-8 text-lg font-semibold">
+      <li><a href="#hero" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-sky-500 hover:bg-sky-100 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-sky-400 after:to-blue-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">Home</a></li>
+      <li><a href="#about" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-sky-500 hover:bg-sky-100 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-sky-400 after:to-blue-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">About</a></li>
+      <li><a href="#contact" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-sky-500 hover:bg-sky-100 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-sky-400 after:to-blue-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">Contact</a></li>
+      <li><a href="/admin-login" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-fuchsia-600 hover:bg-fuchsia-50 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-fuchsia-400 after:to-pink-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">Admin</a></li>
+      <li><a href="/teacher-login" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-emerald-600 hover:bg-emerald-50 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-emerald-400 after:to-cyan-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">Teacher</a></li>
+    </ul>
+    <a href="/student-login" class="hidden md:inline-block bg-gradient-to-r from-sky-400 to-blue-500 hover:from-blue-500 hover:to-sky-400 text-white px-6 py-2 rounded-full shadow-lg font-bold transition-transform transform hover:scale-105 hover:shadow-2xl ring-2 ring-sky-200 ring-offset-2">Student Login</a>
+    <button id="mobile-menu-btn" class="md:hidden text-3xl text-sky-500 focus:outline-none">&#9776;</button>
+  </nav>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-white bg-opacity-95 z-50 flex flex-col items-center justify-center gap-8 text-2xl hidden">
+    <button id="close-mobile-menu" class="absolute top-6 right-8 text-4xl text-sky-500">&times;</button>
+    <a href="#hero" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="/admin-login" class="nav-link">Admin</a>
+    <a href="/teacher-login" class="nav-link">Teacher</a>
+    <a href="/student-login" class="bg-sky-500 hover:bg-sky-600 text-white px-6 py-2 rounded-full shadow">Student Login</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-[80vh] flex items-center justify-center bg-cover bg-center" style="background-image: url(/static/images/hero.jpg)">
+    <div class="absolute inset-0 bg-gradient-to-br from-black/70 via-black/40 to-sky-900/60"></div>
+    <div class="container mx-auto relative z-10 flex flex-col md:flex-row items-center justify-start h-full px-6 py-20">
+      <div class="w-full md:w-1/2 flex flex-col items-start animate__animated animate__fadeInLeft">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 px-4 py-2 rounded-2xl bg-black/30 backdrop-blur-sm text-white shadow-2xl" style="text-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 1px 0 #fff;">
+          Welcome TO Shri Astha Academy School Susner
+        </h1>
+        <p class="text-lg md:text-2xl mb-8 text-white/90 font-medium drop-shadow"></p>
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about" class="py-20 bg-white">
+    <div class="container mx-auto flex flex-col md:flex-row items-center gap-12 px-6" data-aos="fade-up">
+      <div class="md:w-1/2 mb-8 md:mb-0 relative flex flex-col items-center">
+        <img src="/static/images/sp.jpg" alt="Director" class="rounded-3xl shadow-xl w-full max-w-xs">
+        <span class="mt-3 text-lg font-semibold text-sky-700 bg-white/80 px-4 py-1 rounded-full shadow">Director</span>
+      </div>
+      <div class="md:w-1/2">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-sky-500">About Our School</h2>
+        <p class="text-lg mb-6"></p>
+        <ul class="list-disc pl-6 text-lg text-gray-600">
+          <li>Experienced and caring faculty</li>
+          <li>Modern classrooms and facilities</li>
+          <li>Focus on holistic development</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- School Toppers Section (12th) -->
+  <section id="toppers-12" class="py-20 bg-gradient-to-br from-sky-50 via-white to-sky-100">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-center text-sky-600 mb-12 tracking-wide drop-shadow">Class 12th Toppers 2024-25</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 justify-items-center">
+        <!-- 6 students -->
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 1" class="w-24 h-24 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-lg text-sky-700 mb-1">Aarohi Sharma</span>
+          <span class="text-green-600 font-semibold text-base">97.4%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 2" class="w-24 h-24 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-lg text-sky-700 mb-1">Priya Verma</span>
+          <span class="text-green-600 font-semibold text-base">96.4%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 3" class="w-24 h-24 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-lg text-sky-700 mb-1">Sneha Patel</span>
+          <span class="text-green-600 font-semibold text-base">95.6%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 4" class="w-24 h-24 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-lg text-sky-700 mb-1">Rohan Mehta</span>
+          <span class="text-green-600 font-semibold text-base">97.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 5" class="w-24 h-24 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-lg text-sky-700 mb-1">Isha Gupta</span>
+          <span class="text-green-600 font-semibold text-base">96.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 6" class="w-24 h-24 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-lg text-sky-700 mb-1">Amit Joshi</span>
+          <span class="text-green-600 font-semibold text-base">95.0%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Class 10 Top 10 Toppers Section -->
+  <section id="toppers-10" class="py-20 bg-gradient-to-br from-sky-100 via-white to-sky-200">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-center text-sky-600 mb-12 tracking-wide drop-shadow">Class 10th Toppers 2024-25</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 justify-items-center">
+        <!-- 10 students -->
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 1" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Rahul Singh</span>
+          <span class="text-green-600 font-semibold text-sm">98.6%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 2" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Anjali Mehra</span>
+          <span class="text-green-600 font-semibold text-sm">98.2%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 3" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Vikas Kumar</span>
+          <span class="text-green-600 font-semibold text-sm">97.9%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 4" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Sneha Jain</span>
+          <span class="text-green-600 font-semibold text-sm">97.5%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 5" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Amit Sahu</span>
+          <span class="text-green-600 font-semibold text-sm">97.2%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 6" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Priya Nair</span>
+          <span class="text-green-600 font-semibold text-sm">97.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 7" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Karan Patel</span>
+          <span class="text-green-600 font-semibold text-sm">96.8%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 8" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Riya Gupta</span>
+          <span class="text-green-600 font-semibold text-sm">96.5%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 9" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Sahil Joshi</span>
+          <span class="text-green-600 font-semibold text-sm">96.2%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 10" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Megha Rao</span>
+          <span class="text-green-600 font-semibold text-sm">96.0%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Class 8 Top 10 Toppers Section -->
+  <section id="toppers-8" class="py-20 bg-gradient-to-br from-sky-50 via-white to-sky-100">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-center text-sky-600 mb-12 tracking-wide drop-shadow">Class 8th Toppers 2024-25</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 justify-items-center">
+        <!-- 10 students -->
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 1" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Arjun Yadav</span>
+          <span class="text-green-600 font-semibold text-sm">98.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 2" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Simran Kaur</span>
+          <span class="text-green-600 font-semibold text-sm">97.8%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 3" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Devansh Jain</span>
+          <span class="text-green-600 font-semibold text-sm">97.5%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 4" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Aanya Singh</span>
+          <span class="text-green-600 font-semibold text-sm">97.2%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 5" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Rajat Kapoor</span>
+          <span class="text-green-600 font-semibold text-sm">97.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 6" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Ishita Agarwal</span>
+          <span class="text-green-600 font-semibold text-sm">96.8%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 7" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Nikhil Rathi</span>
+          <span class="text-green-600 font-semibold text-sm">96.5%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 8" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Tanya Bansal</span>
+          <span class="text-green-600 font-semibold text-sm">96.2%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 9" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Yash Malhotra</span>
+          <span class="text-green-600 font-semibold text-sm">96.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 10" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Neha Desai</span>
+          <span class="text-green-600 font-semibold text-sm">95.8%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Class 5 Top 10 Toppers Section -->
+  <section id="toppers-5" class="py-20 bg-gradient-to-br from-sky-100 via-white to-sky-200">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-center text-sky-600 mb-12 tracking-wide drop-shadow">Class 5th Toppers 2024-25</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-8 justify-items-center">
+        <!-- 10 students -->
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 1" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Kabir Sharma</span>
+          <span class="text-green-600 font-semibold text-sm">99.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 2" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Aditi Singh</span>
+          <span class="text-green-600 font-semibold text-sm">98.8%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 3" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Rudra Patel</span>
+          <span class="text-green-600 font-semibold text-sm">98.5%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 4" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Saanvi Mehta</span>
+          <span class="text-green-600 font-semibold text-sm">98.2%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 5" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Aarav Joshi</span>
+          <span class="text-green-600 font-semibold text-sm">98.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 6" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Diya Kapoor</span>
+          <span class="text-green-600 font-semibold text-sm">97.8%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 7" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Vivaan Jain</span>
+          <span class="text-green-600 font-semibold text-sm">97.5%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 8" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Mira Desai</span>
+          <span class="text-green-600 font-semibold text-sm">97.2%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 9" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Parth Agarwal</span>
+          <span class="text-green-600 font-semibold text-sm">97.0%</span>
+        </div>
+        <div class="topper-card flex flex-col items-center bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-6 transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:bg-white/80 border border-sky-100">
+          <img src="/static/images/topper.jpg" alt="Topper 10" class="w-20 h-20 rounded-full border-4 border-sky-300 shadow-lg mb-3 object-cover">
+          <span class="font-bold text-base text-sky-700 mb-1">Roshni Nair</span>
+          <span class="text-green-600 font-semibold text-sm">96.8%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-sky-50">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl md:text-4xl font-bold text-center text-sky-500 mb-12" data-aos="fade-up">Contact Us</h2>
+      <div class="flex flex-col md:flex-row gap-12 items-center">
+        <div class="md:w-1/2 relative" data-aos="fade-right">
+          <h3 class="text-xl font-semibold mb-2">School Address</h3>
+          <p class="mb-4">parsuliya road susner, Madhya Pradesh 465447</p>
+          <h3 class="text-xl font-semibold mb-2">Phone</h3>
+          <p class="mb-4">+91 8003917800</p>
+          <h3 class="text-xl font-semibold mb-2">Email</h3>
+          <p class="mb-4">shriaasthaacademyschool@gmail.com</p>
+          <!-- Optional Map Embed -->
+          <iframe class="rounded-xl shadow mt-4 w-full h-48" src="https://www.google.com/maps?q=23.944389,76.106194&hl=es;z=14&amp;output=embed" allowfullscreen="" loading="lazy"></iframe>
+          <!-- Decorative illustration -->
+          
+        </div>
+        <div class="md:w-1/2" data-aos="fade-left">
+          <form class="bg-white rounded-2xl shadow-lg p-8 flex flex-col gap-4">
+            <input type="text" placeholder="Your Name" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-300">
+            <input type="email" placeholder="Your Email" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-300">
+            <textarea placeholder="Your Message" rows="4" class="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-sky-300"></textarea>
+            <button type="submit" class="bg-sky-500 hover:bg-sky-600 text-white px-6 py-2 rounded-full shadow transition-transform transform hover:scale-105">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-sky-900 text-white py-8 mt-12">
+    <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+        <img src="https://preview.colorlib.com/theme/nurture/images/logo.png" alt="Logo" class="h-8">
+        <span class="font-semibold">Nurture School &copy; 2024</span>
+      </div>
+      <div class="flex gap-6 text-2xl">
+        <a href="#" class="hover:text-sky-300"><i class="fab fa-facebook"></i></a>
+        <a href="#" class="hover:text-sky-300"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-sky-300"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Font Awesome for social icons -->
+  <script src="https://kit.fontawesome.com/4b8b59b7b2.js" crossorigin="anonymous"></script>
+  <!-- AOS.js -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 900,
+      once: true
+    });
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMobileMenu = document.getElementById('close-mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+    closeMobileMenu.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    document.querySelectorAll('#mobile-menu .nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Smooth scroll and section highlight
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+    // Section highlight on scroll
+    const sections = ['#hero', '#about', '#contact'];
+    window.addEventListener('scroll', () => {
+      let scrollPos = window.scrollY + 120;
+      sections.forEach((id, idx) => {
+        const sec = document.querySelector(id);
+        if (sec.offsetTop <= scrollPos && sec.offsetTop + sec.offsetHeight > scrollPos) {
+          navLinks.forEach(l => l.classList.remove('active-link'));
+          navLinks.forEach(l => {
+            if (l.getAttribute('href') === id) l.classList.add('active-link');
+          });
+        }
+      });
+    });
+
+    // Hero headline animation (typewriter effect)
+    const headline = document.getElementById('hero-headline');
+    const originalText = 'Welcome to <span class="text-sky-300">Nurture School</span>';
+    let i = 0;
+    function typeWriter() {
+      let txt = originalText.replace(/<[^>]+>/g, '');
+      if (i <= txt.length) {
+        headline.innerHTML = txt.substring(0, i) + '<span class="text-sky-300">Nurture School</span>'.substring(Math.max(0, i - (txt.length - 14)));
+        i++;
+        setTimeout(typeWriter, 60);
+      } else {
+        headline.innerHTML = originalText;
+      }
+    }
+    setTimeout(typeWriter, 800);
+  </script>
+</body>
+</html> 

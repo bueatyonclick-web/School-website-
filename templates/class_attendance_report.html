@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Class Attendance Report | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[60vh] bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2 flex flex-col items-center">
+  <div class="w-full max-w-3xl bg-white rounded-2xl border-2 border-blue-200 shadow-2xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-500 px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2a4 4 0 014-4h3m4 0V7a2 2 0 00-2-2h-7a2 2 0 00-2 2v4" /></svg>
+        Class Attendance Report
+      </h2>
+      <a href="/admin-dashboard" class="bg-white hover:bg-blue-100 text-blue-700 font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">Back to Dashboard</a>
+    </div>
+    <div class="p-8">
+      <form method="get" class="flex flex-col md:flex-row md:items-end gap-4 mb-8" id="filterForm">
+        <div>
+          <label for="classSelect" class="block text-gray-700 font-semibold mb-1">Class</label>
+          <select class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" id="classSelect" name="class" onchange="this.form.submit()">
+            <option value="">-- Select Class --</option>
+            {% for c in classes %}
+              <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="monthSelect" class="block text-gray-700 font-semibold mb-1">Month</label>
+          <select class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" id="monthSelect" name="month" onchange="this.form.submit()">
+            {% set month_names = ['January','February','March','April','May','June','July','August','September','October','November','December'] %}
+            {% for i in range(1, 13) %}
+              <option value="{{ i }}" {% if month == i %}selected{% endif %}>{{ month_names[i-1] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="yearSelect" class="block text-gray-700 font-semibold mb-1">Year</label>
+          <input type="number" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm" id="yearSelect" name="year" value="{{ year }}" min="2000" max="2100" onchange="this.form.submit()">
+        </div>
+      </form>
+      {% if report %}
+      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white animate-fade-in">
+        <table class="min-w-full text-base text-gray-800">
+          <thead class="bg-blue-100">
+            <tr>
+              <th class="px-4 py-3 text-left font-bold">Student Name</th>
+              <th class="px-4 py-3 text-left font-bold">Roll No</th>
+              <th class="px-4 py-3 text-left font-bold">Attendance %</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in report %}
+            <tr class="even:bg-blue-50 hover:bg-blue-100 transition-all">
+              <td class="px-4 py-3">{{ row.student.name }}</td>
+              <td class="px-4 py-3">{{ row.student.roll_no }}</td>
+              <td class="px-4 py-3 font-bold">
+                <span class="inline-block px-3 py-1 rounded-full font-bold text-white animate-fade-in
+                  {% if row.percent >= 90 %}bg-green-600
+                  {% elif row.percent >= 75 %}bg-blue-500
+                  {% elif row.percent >= 60 %}bg-yellow-500
+                  {% else %}bg-red-500{% endif %}">
+                  {{ row.percent|round(2) }}%
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% elif selected_class %}
+      <div class="flex justify-center items-center h-32">
+        <div class="bg-yellow-100 text-yellow-700 px-6 py-4 rounded-xl shadow text-lg font-semibold flex items-center gap-2 animate-fade-in">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+          No students found in this class or no attendance data for this month.
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} 

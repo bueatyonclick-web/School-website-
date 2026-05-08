@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Shri Astha School{% endblock %}</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <!-- AOS.js -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <style>
+    body {
+      font-family: 'Poppins', 'Nunito', 'Open Sans', sans-serif;
+      background: #f8fafc;
+    }
+    .navbar-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .active-link {
+      color: #0ea5e9 !important;
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-fill-color: transparent;
+      position: relative;
+    }
+    .active-link::after {
+      content: '';
+      display: block;
+      margin: 0 auto;
+      width: 80%;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #38bdf8 0%, #60a5fa 100%);
+      margin-top: 2px;
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body class="text-gray-700">
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar-sticky w-full px-6 py-4 flex justify-between items-center shadow-sm bg-white/70 backdrop-blur-md rounded-b-2xl border-b border-sky-100 drop-shadow-lg">
+    <div class="flex items-center gap-2">
+      <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f393.svg" alt="School Logo" class="h-10 w-10 mr-1 rounded-full bg-white shadow border-2 border-sky-200 p-1">
+      <span class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-blue-400 to-sky-400 tracking-wide">Shri Astha School</span>
+    </div>
+    <ul class="hidden md:flex gap-8 text-lg font-semibold">
+      <li><a href="/" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-sky-500 hover:bg-sky-100 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-sky-400 after:to-blue-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">Home</a></li>
+      <li><a href="/about" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-sky-500 hover:bg-sky-100 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-sky-400 after:to-blue-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">About</a></li>
+      <li><a href="/contact" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-sky-500 hover:bg-sky-100 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-sky-400 after:to-blue-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">Contact</a></li>
+      <li><a href="/admin-login" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-fuchsia-600 hover:bg-fuchsia-50 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-fuchsia-400 after:to-pink-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">Admin</a></li>
+      <li><a href="/teacher-login" class="nav-link px-2 py-1 rounded-md transition-all duration-200 hover:text-emerald-600 hover:bg-emerald-50 relative after:absolute after:left-0 after:bottom-0 after:w-0 after:h-1 after:bg-gradient-to-r after:from-emerald-400 after:to-cyan-400 after:rounded-full hover:after:w-full after:transition-all after:duration-300">Teacher</a></li>
+    </ul>
+    <a href="/student-login" class="hidden md:inline-block bg-gradient-to-r from-sky-400 to-blue-500 hover:from-blue-500 hover:to-sky-400 text-white px-6 py-2 rounded-full shadow-lg font-bold transition-transform transform hover:scale-105 hover:shadow-2xl ring-2 ring-sky-200 ring-offset-2">Student Login</a>
+    <button id="mobile-menu-btn" class="md:hidden text-3xl text-sky-500 focus:outline-none">&#9776;</button>
+  </nav>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed top-0 left-0 w-full h-full bg-white bg-opacity-95 z-50 flex flex-col items-center justify-center gap-8 text-2xl hidden">
+    <button id="close-mobile-menu" class="absolute top-6 right-8 text-4xl text-sky-500">&times;</button>
+    <a href="/" class="nav-link">Home</a>
+    <a href="/about" class="nav-link">About</a>
+    <a href="/contact" class="nav-link">Contact</a>
+    <a href="/admin-login" class="nav-link">Admin</a>
+    <a href="/teacher-login" class="nav-link">Teacher</a>
+    <a href="/student-login" class="bg-sky-500 hover:bg-sky-600 text-white px-6 py-2 rounded-full shadow">Student Login</a>
+  </div>
+  <div class="container mt-4">
+    {% block content %}{% endblock %}
+  </div>
+  <footer class="footer mt-auto py-3 bg-light">
+    <div class="container text-center">
+      <span class="text-muted"></span>
+    </div>
+  </footer>
+  <script>
+    // Mobile menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const closeBtn = document.getElementById('close-mobile-menu');
+      if (menuBtn && mobileMenu && closeBtn) {
+        menuBtn.addEventListener('click', function() {
+          mobileMenu.classList.remove('hidden');
+        });
+        closeBtn.addEventListener('click', function() {
+          mobileMenu.classList.add('hidden');
+        });
+      }
+    });
+  </script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>

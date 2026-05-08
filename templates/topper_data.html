@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Topper Data | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[60vh] bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2 flex flex-col items-center">
+  <div class="w-full max-w-5xl bg-white rounded-2xl border-2 border-blue-200 shadow-2xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-500 px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <h2 class="text-2xl md:text-3xl font-bold text-white flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+        Topper Data
+      </h2>
+      <a href="/admin/download-toppers" class="bg-green-500 hover:bg-green-600 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">Download CSV</a>
+    </div>
+    <div class="p-8">
+      <div class="mb-6 flex items-center gap-4">
+        <span class="inline-block bg-blue-100 text-blue-700 font-bold px-5 py-2 rounded-xl shadow text-lg">Academic Year: {{ current_academic_year }}</span>
+      </div>
+      <form method="get" class="flex flex-col md:flex-row md:items-end gap-4 mb-8" id="filterForm">
+        <div>
+          <label for="academicYearSelect" class="block text-gray-700 font-semibold mb-1">Academic Year</label>
+          <select id="academicYearSelect" name="academic_year" onchange="document.getElementById('filterForm').submit()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            {% for year in academic_years %}
+              <option value="{{ year }}" {% if selected_academic_year == year %}selected{% endif %}>{{ year }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="classSelect" class="block text-gray-700 font-semibold mb-1">Class</label>
+          <select id="classSelect" name="class" onchange="document.getElementById('filterForm').submit()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            <option value="">All Classes</option>
+            {% for c in classes %}
+              <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="examTypeSelect" class="block text-gray-700 font-semibold mb-1">Exam Type</label>
+          <select id="examTypeSelect" name="exam_type" onchange="toggleMonthDropdown(); document.getElementById('filterForm').submit()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            <option value="">All Exam Types</option>
+            {% for et in exam_types %}
+              <option value="{{ et }}" {% if selected_exam_type == et %}selected{% endif %}>{{ et }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div id="monthDropdown" style="display: none;">
+          <label for="monthSelect" class="block text-gray-700 font-semibold mb-1">Month</label>
+          <select id="monthSelect" name="month" onchange="document.getElementById('filterForm').submit()" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+            <option value="">All Months</option>
+            {% for m in months %}
+              <option value="{{ m }}" {% if selected_month == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </form>
+      <script>
+      function toggleMonthDropdown() {
+        var examType = document.getElementById('examTypeSelect').value;
+        var monthDiv = document.getElementById('monthDropdown');
+        if (examType && examType.toLowerCase() === 'monthly') {
+          monthDiv.style.display = '';
+        } else {
+          monthDiv.style.display = 'none';
+          document.getElementById('monthSelect').value = '';
+        }
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+        toggleMonthDropdown();
+      });
+      </script>
+      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white mb-8">
+        <table class="min-w-full text-base text-gray-800">
+          <thead class="bg-blue-100">
+            <tr>
+              <th class="px-4 py-3 text-left font-bold">Class</th>
+              <th class="px-4 py-3 text-left font-bold">Topper Name</th>
+              <th class="px-4 py-3 text-left font-bold">Total Marks</th>
+              <th class="px-4 py-3 text-left font-bold">Percent (%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if toppers and toppers|length > 0 %}
+              {% for t in toppers %}
+              <tr class="even:bg-blue-50 hover:bg-blue-100 transition-all">
+                <td class="px-4 py-3">{{ t.class }}</td>
+                <td class="px-4 py-3">{{ t.name }}</td>
+                <td class="px-4 py-3">{{ t.total }}</td>
+                <td class="px-4 py-3">
+                  {% if t.percent is not none %}
+                    {{ t.percent | round(2) }}
+                  {% else %}
+                    N/A
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td colspan="4" class="text-center py-6 text-blue-700 font-semibold bg-blue-50">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+                  No data available for the selected filter.
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+      <a href="/admin-dashboard" class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg mt-6">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %} 

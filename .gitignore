@@ -1,0 +1,38 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv/
+venv/
+ENV/
+env/
+
+# Flask / runtime
+instance/
+*.log
+
+# Local DB files (SQLite)
+*.db
+*.sqlite3
+
+# Uploads (user data)
+uploads/
+
+# Editors/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archives / build artifacts
+*.zip
+*.tar
+*.tar.gz
+*.whl

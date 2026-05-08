@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Attendance Summary | School Management System{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Attendance Summary for {{ student.name }} ({{ student.student_class }})</h2>
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-auto">
+            <label for="monthSelect" class="form-label">Month</label>
+            <select class="form-select" id="monthSelect" name="month" onchange="this.form.form.submit()">
+                {% for m in range(1, 13) %}
+                    <option value="{{ m }}" {% if month == m %}selected{% endif %}>{{ m }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-auto">
+            <label for="yearSelect" class="form-label">Year</label>
+            <input type="number" class="form-control" id="yearSelect" name="year" value="{{ year }}" min="2000" max="2100" onchange="this.form.form.submit()">
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-primary">Show</button>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped align-middle">
+            <thead class="table-info">
+                <tr>
+                    <th>Day</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in range(1, days_in_month+1) %}
+                <tr>
+                    <td>{{ d }}</td>
+                    <td>
+                        {% set status = status_by_day.get(d, 'Not Marked') %}
+                        {% if status == 'Present' %}
+                            <span class="badge bg-success">Present</span>
+                        {% elif status == 'Absent' %}
+                            <span class="badge bg-danger">Absent</span>
+                        {% elif status == 'Leave' %}
+                            <span class="badge bg-warning text-dark">Leave</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Not Marked</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <h4 class="mt-3">Attendance Percentage: <span class="fw-bold {% if percent < 75 %}text-danger{% else %}text-success{% endif %}">{{ percent|round(2) }}%</span></h4>
+    {% if percent < 75 %}
+        <div class="alert alert-danger mt-2">Attendance below 75%! Please improve attendance to avoid issues.</div>
+    {% endif %}
+</div>
+{% endblock %} 

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% block title %}Promote Students | School Management System{% endblock %}
+{% block content %}
+<div class="flex min-h-[80vh] items-center justify-center bg-gradient-to-br from-blue-50 via-white to-sky-100 py-8">
+  <div class="w-full max-w-4xl bg-white/90 rounded-2xl shadow-2xl border-2 border-sky-200">
+    <div class="bg-gradient-to-r from-sky-500 to-blue-500 text-white text-center text-2xl font-bold py-4 rounded-t-2xl shadow">Promote Students</div>
+    <div class="p-8">
+      <form method="get" class="mb-6 flex flex-wrap gap-4 items-end">
+        <div>
+          <label for="classSelect" class="block text-sm font-semibold text-gray-700 mb-1">Select Class</label>
+          <select class="w-full px-4 py-2 border border-sky-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 bg-sky-50 transition" id="classSelect" name="class_name" onchange="this.form.submit()" required>
+            <option value="">-- Select Class --</option>
+            {% for c in classes %}
+              <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </form>
+      {% if selected_class and students %}
+      <form method="post">
+        <input type="hidden" name="selected_class_name" value="{{ selected_class }}">
+        <div class="overflow-x-auto mb-3">
+          <table class="min-w-full bg-white rounded-xl shadow mt-2">
+            <thead class="bg-sky-100 text-sky-700">
+              <tr>
+                <th class="px-4 py-2">Student Name</th>
+                <th class="px-4 py-2">Roll No</th>
+                <th class="px-4 py-2">Current Class</th>
+                {% if is_10th %}<th class="px-4 py-2">Stream (for Class 11)</th><th class="px-4 py-2">Class (for Class 11)</th>{% endif %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in students %}
+              <tr class="even:bg-sky-50">
+                <td class="px-4 py-2">{{ s.name }}</td>
+                <td class="px-4 py-2">{{ s.roll_no }}</td>
+                <td class="px-4 py-2">{{ s.student_class }}</td>
+                {% if is_10th %}
+                <td class="px-4 py-2">
+                  <select name="stream_{{ s.id }}" class="w-full px-2 py-1 border border-sky-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 bg-sky-50 stream-select" data-student-id="{{ s.id }}" required onchange="updateClassDropdown({{ s.id }})">
+                    <option value="">-- Select Stream --</option>
+                    {% for stream in stream_choices %}
+                      <option value="{{ stream }}" {% if s.stream == stream %}selected{% endif %}>{{ stream }}</option>
+                    {% endfor %}
+                  </select>
+                </td>
+                <td class="px-4 py-2">
+                  <select name="class_{{ s.id }}" class="w-full px-2 py-1 border border-sky-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 bg-sky-50 class-select" id="class-select-{{ s.id }}" required>
+                    <option value="">-- Select Class --</option>
+                    {% if s.stream %}
+                      {% for class_option in stream_to_classes[s.stream] %}
+                        <option value="{{ class_option }}" {% if s.student_class == class_option %}selected{% endif %}>{{ class_option }}</option>
+                      {% endfor %}
+                    {% endif %}
+                  </select>
+                </td>
+                {% endif %}
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <button type="submit" class="mt-6 w-full py-2 px-4 bg-gradient-to-r from-sky-400 to-blue-500 hover:from-blue-500 hover:to-sky-400 text-white font-bold rounded-lg shadow-md transition-transform transform hover:scale-105">Promote All to Next Class</button>
+      </form>
+      {% elif selected_class %}
+      <div class="mt-4 bg-yellow-100 border border-yellow-300 text-yellow-700 px-4 py-2 rounded-lg text-center">No students found in this class.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+<script>
+    // Mapping from stream to class options (from backend)
+    const streamToClasses = {{ stream_to_classes|tojson }};
+    function updateClassDropdown(studentId) {
+        const streamSelect = document.querySelector(`select[name='stream_${studentId}']`);
+        const classSelect = document.getElementById(`class-select-${studentId}`);
+        const selectedStream = streamSelect.value;
+        // Clear current options
+        classSelect.innerHTML = '<option value="">-- Select Class --</option>';
+        if (selectedStream && streamToClasses[selectedStream]) {
+            streamToClasses[selectedStream].forEach(function(classOption) {
+                const option = document.createElement('option');
+                option.value = classOption;
+                option.textContent = classOption;
+                classSelect.appendChild(option);
+            });
+        }
+    }
+    // Optionally, initialize class dropdowns on page load if streams are pre-selected
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.stream-select').forEach(function(select) {
+            const studentId = select.getAttribute('data-student-id');
+            updateClassDropdown(studentId);
+        });
+    });
+</script>
+{% endblock %} 

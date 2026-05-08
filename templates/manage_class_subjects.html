@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Assign Class Subjects | School Management System{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <a href="/admin-dashboard" class="btn btn-secondary mb-3"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+    <h2 class="mb-4">Assign Subjects to Teachers for Classes</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="post" class="row g-3 align-items-end mb-4">
+        <div class="col-md-3">
+            <label for="teacherSelect" class="form-label">Teacher</label>
+            <select class="form-select" id="teacherSelect" name="teacher_id" required>
+                <option value="">Select Teacher</option>
+                {% for t in teachers %}
+                    <option value="{{ t.id }}">{{ t.name }} ({{ t.email }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="classSelect" class="form-label">Class</label>
+            <select class="form-select" id="classSelect" name="class_name" required>
+                <option value="">Select Class</option>
+                {% for c in all_classes %}
+                    <option value="{{ c }}">{{ c }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label for="subjectSelect" class="form-label">Subject</label>
+            <select class="form-select" id="subjectSelect" name="subject" required>
+                <option value="">Select Subject</option>
+                {% for s in all_subjects %}
+                    <option value="{{ s }}">{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary">Assign</button>
+        </div>
+    </form>
+    <h4 class="mt-4">Current Assignments</h4>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-success">
+                <tr>
+                    <th>Teacher</th>
+                    <th>Class</th>
+                    <th>Subject</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in assignments %}
+                <tr>
+                    <td>{{ a.teacher.name }}</td>
+                    <td>{{ a.class_name }}</td>
+                    <td>{{ a.subject }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %} 

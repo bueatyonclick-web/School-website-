@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Page-Specific Messages Demo{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8">
+            <div class="glass-card p-4">
+                <h2 class="text-center mb-4">
+                    <i class="bi bi-chat-dots me-2"></i>Page-Specific Messages Demo
+                </h2>
+                
+                <div class="alert alert-info">
+                    <h5><i class="bi bi-info-circle me-2"></i>How Page-Specific Messages Work:</h5>
+                    <ul class="mb-0">
+                        <li>Messages are stored with page-specific keys in the session</li>
+                        <li>Messages only appear on the intended page</li>
+                        <li>Messages are automatically cleared when leaving the page</li>
+                        <li>No message leakage to other pages</li>
+                    </ul>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="bi bi-gear me-2"></i>Test Actions
+                            </div>
+                            <div class="card-body">
+                                <p>Click the buttons below to test page-specific messages:</p>
+                                
+                                <form method="POST" action="{{ url_for('demo_page_messages') }}" class="d-grid gap-2">
+                                    <button type="submit" name="action" value="add_success" class="btn btn-success">
+                                        <i class="bi bi-plus-circle me-2"></i>Add Success Message
+                                    </button>
+                                    <button type="submit" name="action" value="add_warning" class="btn btn-warning">
+                                        <i class="bi bi-exclamation-triangle me-2"></i>Add Warning Message
+                                    </button>
+                                    <button type="submit" name="action" value="add_error" class="btn btn-danger">
+                                        <i class="bi bi-x-circle me-2"></i>Add Error Message
+                                    </button>
+                                    <button type="submit" name="action" value="clear" class="btn btn-secondary">
+                                        <i class="bi bi-trash me-2"></i>Clear All Messages
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="bi bi-arrow-right me-2"></i>Test Navigation
+                            </div>
+                            <div class="card-body">
+                                <p>Navigate to other pages to see that messages don't leak:</p>
+                                
+                                <div class="d-grid gap-2">
+                                    <a href="/admin-dashboard" class="btn btn-outline-primary">
+                                        <i class="bi bi-house me-2"></i>Go to Dashboard
+                                    </a>
+                                    <a href="/admin/view-students" class="btn btn-outline-info">
+                                        <i class="bi bi-people me-2"></i>View Students
+                                    </a>
+                                    <a href="/admin/upload-students" class="btn btn-outline-success">
+                                        <i class="bi bi-upload me-2"></i>Upload Students
+                                    </a>
+                                </div>
+                                
+                                <div class="mt-3">
+                                    <small class="text-muted">
+                                        <i class="bi bi-info-circle me-1"></i>
+                                        Messages on this page will not appear on other pages
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h5><i class="bi bi-list-check me-2"></i>Current Messages</h5>
+                    <p class="text-muted">These messages are specific to this page and will not appear elsewhere:</p>
+                    
+                    {% if page_messages %}
+                        {% for msg in page_messages %}
+                            <div class="alert alert-{{ 'success' if msg.category == 'success' else 'warning' if msg.category == 'warning' else 'danger' if msg.category == 'error' else 'info' }} alert-dismissible fade show" role="alert">
+                                <i class="bi bi-{{ 'check-circle' if msg.category == 'success' else 'exclamation-triangle' if msg.category == 'warning' else 'x-circle' if msg.category == 'error' else 'info-circle' }} me-2"></i>
+                                <strong>{{ msg.category.title() }}:</strong> {{ msg.message }}
+                                <small class="text-muted ms-2">({{ msg.timestamp }})</small>
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="alert alert-light">
+                            <i class="bi bi-inbox me-2"></i>No messages currently displayed
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="mt-4 text-center">
+                    <a href="/admin-dashboard" class="btn btn-modern btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

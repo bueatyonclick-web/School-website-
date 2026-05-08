@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    body {
+        background: #f6f8fb;
+        font-family: 'Inter', sans-serif;
+    }
+    .attendance-card {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+        padding: 2.5rem 2rem 2rem 2rem;
+        margin: 3rem auto 2.5rem auto;
+        max-width: 700px;
+    }
+    .attendance-header {
+        display: flex;
+        align-items: center;
+        gap: 0.7em;
+        margin-bottom: 0.5rem;
+    }
+    .attendance-header i {
+        color: #2563eb;
+        font-size: 2rem;
+    }
+    .attendance-header h2 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin: 0;
+        letter-spacing: 0.01em;
+        color: #22223b;
+    }
+    .attendance-desc {
+        color: #6c757d;
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+        margin-left: 0.2rem;
+    }
+    .filter-bar {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    .filter-bar label {
+        font-weight: 600;
+        color: #2563eb;
+        margin-bottom: 0;
+    }
+    .filter-bar .form-control {
+        border-radius: 8px;
+        border: 1px solid #d1d5db;
+        box-shadow: none;
+        min-width: 140px;
+    }
+    .filter-bar .form-control:focus {
+        border: 1.5px solid #2563eb;
+        outline: none;
+    }
+    .filter-bar .btn {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 0.45em 1.3em;
+        background: #2563eb;
+        border: none;
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(59,130,246,0.07);
+        transition: background 0.2s, box-shadow 0.2s;
+    }
+    .filter-bar .btn:hover {
+        background: #1746a2;
+        color: #fff;
+    }
+    .attendance-table {
+        background: #fff;
+        border-radius: 1rem;
+        overflow: hidden;
+        margin-bottom: 0;
+    }
+    .attendance-table th, .attendance-table td {
+        vertical-align: middle;
+        font-size: 1.04rem;
+        padding: 0.85em 1em;
+    }
+    .attendance-table thead th {
+        background: #f1f5fa;
+        color: #2563eb;
+        font-weight: 600;
+        border-bottom: 2px solid #e3e9f7;
+    }
+    .attendance-table tbody tr {
+        border-bottom: 1.5px solid #f1f5fa;
+        transition: background 0.2s;
+    }
+    .attendance-table tbody tr:hover {
+        background: #f6f8fb;
+    }
+    .status-badge {
+        font-size: 1rem;
+        padding: 0.4em 1.1em;
+        border-radius: 2em;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5em;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+    }
+    .status-present {
+        background: #e6f9ed;
+        color: #1a7f37;
+        border: none;
+    }
+    .status-absent {
+        background: #ffeaea;
+        color: #c82333;
+        border: none;
+    }
+    .attendance-table .fa-user, .attendance-table .fa-envelope {
+        color: #2563eb;
+        margin-right: 0.3em;
+    }
+    @media (max-width: 600px) {
+        .attendance-card { padding: 1rem; }
+        .attendance-header h2 { font-size: 1.1rem; }
+        .attendance-table th, .attendance-table td { font-size: 0.97rem; }
+        .filter-bar { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    }
+</style>
+<div class="attendance-card">
+    <div class="attendance-header">
+        <i class="fas fa-calendar-check"></i>
+        <h2>Teacher Attendance Log</h2>
+    </div>
+    <div class="attendance-desc">
+        View and filter daily attendance for all teachers. Use the date picker to see records for a specific day.
+    </div>
+    <form method="get" class="filter-bar">
+        <label for="date">Select Date:</label>
+        <input type="date" id="date" name="date" value="{{ selected_date.strftime('%Y-%m-%d') }}" class="form-control">
+        <button type="submit" class="btn"><i class="fas fa-filter"></i> Filter</button>
+    </form>
+    <div class="table-responsive">
+        <table class="table attendance-table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Teacher Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if teacher_attendance_list|length == 0 %}
+                <tr>
+                    <td colspan="3" class="text-center text-muted py-4">
+                        <i class="fas fa-info-circle mr-2"></i> No attendance records found for this date.
+                    </td>
+                </tr>
+                {% else %}
+                {% for entry in teacher_attendance_list %}
+                <tr>
+                    <td><i class="fas fa-user"></i> {{ entry.teacher.name }}</td>
+                    <td><i class="fas fa-envelope"></i> {{ entry.teacher.email }}</td>
+                    <td>
+                        {% if entry.status == 'Present' %}
+                            <span class="status-badge status-present"><i class="fas fa-check-circle"></i> Present</span>
+                        {% else %}
+                            <span class="status-badge status-absent"><i class="fas fa-times-circle"></i> Absent</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" crossorigin="anonymous" />
+{% endblock %} 

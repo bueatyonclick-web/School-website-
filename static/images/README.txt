@@ -1,0 +1,1 @@
+Place your school and education images in this folder to use them in the animation slider on your landing page. 

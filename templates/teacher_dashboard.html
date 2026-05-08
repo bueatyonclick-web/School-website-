@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+{% block title %}Teacher Dashboard | School Management System{% endblock %}
+{% block content %}
+<div class="flex min-h-[80vh] bg-gradient-to-br from-blue-50 to-indigo-100">
+  <!-- Sidebar -->
+  <div id="sidebar" class="fixed md:static z-40 top-0 left-0 h-full w-64 bg-gradient-to-b from-blue-100 via-indigo-100 to-blue-50 shadow-2xl border-r-4 border-blue-300 p-6 flex flex-col gap-6 transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+    <div class="flex items-center gap-3 mb-8">
+      <button id="closeSidebar" class="md:hidden text-3xl text-blue-500 focus:outline-none">&times;</button>
+      <span class="text-2xl font-extrabold text-blue-700 tracking-wide flex items-center gap-2">
+        <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+        Teacher
+      </span>
+    </div>
+    <nav class="flex flex-col gap-3 text-lg font-semibold">
+      <a href="/teacher-dashboard" class="flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 hover:bg-blue-200 hover:scale-105 active:scale-95 group shadow-sm">
+        <svg class="h-6 w-6 text-blue-500 group-hover:text-blue-700 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M13 5v6h6" /></svg> Dashboard
+      </a>
+      <a href="/attendance/mark" class="flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 hover:bg-green-100 hover:scale-105 active:scale-95 group shadow-sm">
+        <svg class="h-6 w-6 text-green-500 group-hover:text-green-700 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg> Mark Student Attendance
+      </a>
+      <a href="/teacher/my-attendance" class="flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 hover:bg-indigo-100 hover:scale-105 active:scale-95 group shadow-sm">
+        <svg class="h-6 w-6 text-indigo-500 group-hover:text-indigo-700 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l4 4 4-4m-4-5v9" /></svg> My Attendance
+      </a>
+      <a href="/attendance/class-report" class="flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 hover:bg-yellow-100 hover:scale-105 active:scale-95 group shadow-sm">
+        <svg class="h-6 w-6 text-yellow-500 group-hover:text-yellow-700 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-6a2 2 0 012-2h6" /></svg> Class Attendance Report
+      </a>
+      <a href="/teacher/class-marks" class="flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 hover:bg-pink-100 hover:scale-105 active:scale-95 group shadow-sm">
+        <svg class="h-6 w-6 text-pink-500 group-hover:text-pink-700 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg> View Class Marks
+      </a>
+      <a href="/teacher-dashboard#add-marks" class="flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 hover:bg-emerald-100 hover:scale-105 active:scale-95 group shadow-sm">
+        <svg class="h-6 w-6 text-emerald-500 group-hover:text-emerald-700 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg> Add Student Marks
+      </a>
+      <a href="/logout" class="flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 hover:bg-red-100 hover:scale-105 active:scale-95 text-red-600 group shadow-sm">
+        <svg class="h-6 w-6 text-red-500 group-hover:text-red-700 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7" /></svg> Logout
+      </a>
+    </nav>
+  </div>
+  <!-- Hamburger Button -->
+  <button id="openSidebar" class="fixed top-6 left-4 z-50 md:hidden bg-gradient-to-r from-blue-500 to-indigo-500 text-white p-2 rounded-full shadow-lg focus:outline-none transition-transform duration-200 hover:scale-110 active:scale-95 border-2 border-blue-300 animate-pulse">
+    <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+  </button>
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col items-center justify-center p-6 md:ml-64 w-full">
+    <!-- Welcome Message Box -->
+    <div class="w-full max-w-3xl bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl border-2 border-blue-200 p-8 mt-8 mb-8 text-center">
+      <h2 class="text-3xl font-bold text-blue-700 mb-2 flex items-center justify-center gap-2">
+        <svg class="h-8 w-8 text-blue-500 animate-bounce" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+        Welcome, {{ teacher_name }}!
+      </h2>
+      <p class="text-xl font-semibold text-blue-800 mb-1">Welcome to Shri Astha Academy – Faculty Portal</p>
+      <p class="text-base text-green-700 font-medium mb-1">Your dedication to shaping young minds is truly inspiring.</p>
+      <p class="text-base text-gray-700 mb-1">Wishing you a productive and rewarding day ahead.</p>
+      <p class="text-base text-emerald-700 font-semibold">Thank you for being a valuable part of our academic journey!</p>
+    </div>
+    <!-- Add Student Marks Section (hidden by default, shown if #add-marks in URL) -->
+    <div id="add-marks" class="w-full max-w-3xl bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border-2 border-blue-200 p-8 mt-12 hidden">
+      <h2 class="text-2xl font-bold text-blue-700 mb-4 flex items-center gap-2">
+        <svg class="h-7 w-7 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+        Add Student Marks
+      </h2>
+      <div class="mb-4">
+        <span class="font-semibold text-gray-700">Assigned Subjects:</span>
+        <span class="text-blue-700">{{ teacher_subjects|join(', ') }}</span>
+      </div>
+      <form method="POST" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end mb-8 bg-blue-50 rounded-xl p-4 shadow">
+        <div>
+          <label for="student_class" class="block font-semibold text-gray-700 mb-1">Class</label>
+          <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="student_class" name="student_class" required>
+            <option value="">Select Class</option>
+            {% for c in classes %}
+              <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="selected_subject" class="block font-semibold text-gray-700 mb-1">Subject</label>
+          <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="selected_subject" name="selected_subject" required disabled>
+            <option value="">Select Subject</option>
+            {% for subject in teacher_subjects %}
+              <option value="{{ subject }}" {% if selected_subject == subject %}selected{% endif %}>{{ subject }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="exam_type" class="block font-semibold text-gray-700 mb-1">Exam Type</label>
+          <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="exam_type" name="exam_type" required disabled onchange="toggleExamDropdowns()">
+            <option value="">Select Exam</option>
+            {% for e in exam_types %}
+              <option value="{{ e.name }}" {% if selected_exam == e.name %}selected{% endif %}>{{ e.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div id="monthDropdown" style="display:none;">
+          <label for="month" class="block font-semibold text-gray-700 mb-1">Month</label>
+          <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="month" name="month">
+            <option value="">Select Month</option>
+            {% for m in months %}
+              <option value="{{ m }}" {% if selected_month == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div id="weekDropdown" style="display:none;">
+          <label for="week" class="block font-semibold text-gray-700 mb-1">Week</label>
+          <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="week" name="week">
+            <option value="">Select Week</option>
+            {% for w in range(1, 6) %}
+              <option value="Week {{ w }}" {% if selected_week == ('Week ' ~ w) %}selected{% endif %}>Week {{ w }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mt-2 md:mt-0 flex items-end">
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg w-full" id="showStudentsBtn" disabled>
+            Show students
+          </button>
+        </div>
+      </form>
+      <script>
+        function toggleExamDropdowns() {
+          var examType = document.getElementById('exam_type').value;
+          var monthDropdown = document.getElementById('monthDropdown');
+          var weekDropdown = document.getElementById('weekDropdown');
+          if (examType === 'Monthly') {
+            monthDropdown.style.display = '';
+            weekDropdown.style.display = 'none';
+          } else if (examType === 'Weekly') {
+            monthDropdown.style.display = 'none';
+            weekDropdown.style.display = '';
+          } else {
+            monthDropdown.style.display = 'none';
+            weekDropdown.style.display = 'none';
+          }
+        }
+        // Progressive enabling of dropdowns and button
+        const classSelect = document.getElementById('student_class');
+        const subjectSelect = document.getElementById('selected_subject');
+        const examTypeSelect = document.getElementById('exam_type');
+        const showBtn = document.getElementById('showStudentsBtn');
+        function updateFormProgression() {
+          if (classSelect.value) {
+            subjectSelect.disabled = false;
+          } else {
+            subjectSelect.disabled = true;
+            subjectSelect.value = '';
+          }
+          if (classSelect.value && subjectSelect.value) {
+            examTypeSelect.disabled = false;
+          } else {
+            examTypeSelect.disabled = true;
+            examTypeSelect.value = '';
+          }
+          if (classSelect.value && subjectSelect.value && examTypeSelect.value) {
+            showBtn.disabled = false;
+          } else {
+            showBtn.disabled = true;
+          }
+        }
+        classSelect.addEventListener('change', updateFormProgression);
+        subjectSelect.addEventListener('change', updateFormProgression);
+        examTypeSelect.addEventListener('change', updateFormProgression);
+        document.addEventListener('DOMContentLoaded', function() {
+          updateFormProgression();
+          toggleExamDropdowns();
+        });
+      </script>
+      {% if selected_class and selected_subject and students %}
+        <form method="POST" action="/teacher/add-marks" class="mt-8">
+          <input type="hidden" name="selected_subject" value="{{ selected_subject }}">
+          <input type="hidden" name="exam_type" value="{{ selected_exam }}">
+          <input type="hidden" name="student_class" value="{{ selected_class.replace(' (Class Coordinator)', '') }}">
+          {% if selected_month %}
+          <input type="hidden" name="month" value="{{ selected_month }}">
+          {% endif %}
+          {% if selected_week %}
+          <input type="hidden" name="week" value="{{ selected_week }}">
+          {% endif %}
+          <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+            <table class="min-w-full text-base text-gray-800">
+              <thead class="bg-green-100">
+                <tr>
+                  <th class="px-4 py-2 text-left font-bold">Student Name</th>
+                  <th class="px-4 py-2 text-left font-bold">Roll No</th>
+                  <th class="px-4 py-2 text-left font-bold">Marks ({{ selected_subject }})</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for s in students %}
+                <tr class="even:bg-green-50 hover:bg-green-100 transition-all">
+                  <td class="px-4 py-2">{{ s.name }}</td>
+                  <td class="px-4 py-2">{{ s.roll_no }}</td>
+                  <td class="px-4 py-2">
+                    <input type="hidden" name="student_id" value="{{ s.id }}">
+                    <input type="number" class="w-24 border border-gray-300 rounded-lg px-2 py-1 focus:ring-2 focus:ring-green-400 focus:outline-none shadow-sm bg-white transition" name="marks" value="{{ marks_dict[s.id] }}" min="0" max="100" required>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-4">
+            <label for="academic_year" class="block font-semibold text-gray-700 mb-1">Academic Year</label>
+            <select name="academic_year" id="academic_year" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" required>
+              <option value="">-- Select Year --</option>
+              {% for y in range(current_year, current_year-5, -1) %}
+                <option value="{{ y }}-{{ y+1 }}">{{ y }}-{{ y+1 }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="mt-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">
+            Save Marks
+          </button>
+        </form>
+      {% endif %}
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="bg-green-100 text-green-800 rounded-lg px-4 py-2 mt-4 font-semibold flex items-center gap-2">
+            <svg class="h-5 w-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
+            {{ messages[0] }}
+          </div>
+        {% endif %}
+      {% endwith %}
+    </div>
+  </div>
+</div>
+<script>
+  // Sidebar open/close logic
+  document.addEventListener('DOMContentLoaded', function() {
+    const sidebar = document.getElementById('sidebar');
+    const openBtn = document.getElementById('openSidebar');
+    const closeBtn = document.getElementById('closeSidebar');
+    if (openBtn && sidebar) {
+      openBtn.addEventListener('click', function() {
+        sidebar.classList.remove('-translate-x-full');
+      });
+    }
+    if (closeBtn && sidebar) {
+      closeBtn.addEventListener('click', function() {
+        sidebar.classList.add('-translate-x-full');
+      });
+    }
+    // Close sidebar on outside click (mobile)
+    document.addEventListener('click', function(event) {
+      if (window.innerWidth < 768 && sidebar && !sidebar.contains(event.target) && !openBtn.contains(event.target)) {
+        sidebar.classList.add('-translate-x-full');
+      }
+    });
+
+    // Show Add Student Marks section only if #add-marks in URL
+    function toggleAddMarksSection() {
+      const addMarks = document.getElementById('add-marks');
+      if (window.location.hash === '#add-marks') {
+        addMarks.classList.remove('hidden');
+        window.scrollTo({ top: addMarks.offsetTop - 40, behavior: 'smooth' });
+      } else {
+        addMarks.classList.add('hidden');
+      }
+    }
+    toggleAddMarksSection();
+    window.addEventListener('hashchange', toggleAddMarksSection);
+  });
+</script>
+{% endblock %} 

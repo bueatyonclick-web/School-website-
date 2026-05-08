@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Mark Attendance | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2">
+  <div class="w-full max-w-3xl bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl border-2 border-blue-200 p-8">
+    <h2 class="text-3xl font-bold text-blue-700 mb-6 flex items-center gap-2">
+      <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+      Mark Attendance
+    </h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="mb-4 rounded-lg px-4 py-2 font-semibold flex items-center gap-2
+            {% if category == 'success' %}bg-green-100 text-green-800
+            {% else %}bg-red-100 text-red-800{% endif %}">
+            <svg class="h-5 w-5 {% if category == 'success' %}text-green-500{% else %}text-red-500{% endif %}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="get" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end mb-8 bg-blue-50 rounded-xl p-4 shadow">
+      {% if user == 'admin' %}
+      <div>
+        <label for="classSelect" class="block font-semibold text-gray-700 mb-1">Select Class</label>
+        <select class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="classSelect" name="class" required onchange="this.form.submit()">
+          <option value="">-- Select Class --</option>
+          {% for c in classes %}
+            <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% else %}
+      <div>
+        <label class="block font-semibold text-gray-700 mb-1">Class</label>
+        <input type="text" class="w-full border border-gray-300 rounded-lg px-4 py-2 bg-gray-100" value="{{ selected_class }}" readonly>
+        <input type="hidden" name="class" value="{{ selected_class }}">
+      </div>
+      {% endif %}
+      <div>
+        <label for="dateSelect" class="block font-semibold text-gray-700 mb-1">Date</label>
+        <input type="date" class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm bg-white transition" id="dateSelect" name="date" value="{{ selected_date }}" required onchange="this.form.submit()">
+      </div>
+      <div class="hidden md:block"></div>
+      <div>
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg w-full">Show Students</button>
+      </div>
+    </form>
+    {% if students %}
+    <form method="post">
+      <input type="hidden" name="class" value="{{ selected_class }}">
+      <input type="hidden" name="date" value="{{ selected_date }}">
+      <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+        <table class="min-w-full text-base text-gray-800">
+          <thead class="bg-green-100">
+            <tr>
+              <th class="px-4 py-2 text-left font-bold">Student Name</th>
+              <th class="px-4 py-2 text-left font-bold">Roll No</th>
+              <th class="px-4 py-2 text-left font-bold">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in students %}
+            <tr class="even:bg-green-50 hover:bg-green-100 transition-all">
+              <td class="px-4 py-2">{{ s.name }}</td>
+              <td class="px-4 py-2">{{ s.roll_no }}</td>
+              <td class="px-4 py-2">
+                <select class="w-full border border-gray-300 rounded-lg px-2 py-1 focus:ring-2 focus:ring-green-400 focus:outline-none shadow-sm bg-white transition" name="status_{{ s.id }}" required>
+                  <option value="">-- Select --</option>
+                  <option value="Present" {% if attendance_dict[s.id]=='Present' %}selected{% endif %}>Present</option>
+                  <option value="Absent" {% if attendance_dict[s.id]=='Absent' %}selected{% endif %}>Absent</option>
+                  <option value="Leave" {% if attendance_dict[s.id]=='Leave' %}selected{% endif %}>Leave</option>
+                </select>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <button type="submit" class="mt-4 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-2 rounded-xl shadow transition-all duration-150 text-lg">Save Attendance</button>
+    </form>
+    {% elif selected_class and selected_date %}
+      <div class="bg-yellow-100 text-yellow-800 rounded-lg px-4 py-2 mt-4 font-semibold flex items-center gap-2">
+        <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m4 0h-1v-4h-1m4 0h-1v-4h-1" /></svg>
+        No students found in this class.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %} 

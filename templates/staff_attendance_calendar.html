@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Staff Attendance Calendar | School Management System{% endblock %}
+{% block content %}
+<div class="min-h-[60vh] bg-gradient-to-br from-blue-50 to-indigo-100 py-10 px-2 flex flex-col items-center">
+  <div class="w-full max-w-5xl bg-white rounded-2xl border-2 border-blue-200 shadow-2xl overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-600 to-indigo-500 px-8 py-6">
+      <h2 class="text-2xl md:text-3xl font-bold text-white text-center flex items-center gap-2 justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3" /></svg>
+        Staff Attendance Calendar
+      </h2>
+    </div>
+    <div class="p-8">
+      <form method="get" class="flex flex-col md:flex-row md:items-end gap-4 mb-8">
+        <div>
+          <label for="year" class="block text-gray-700 font-semibold mb-1">Year</label>
+          <input type="number" id="year" name="year" value="{{ year }}" min="2000" max="2100" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm transition-all duration-200 focus:border-blue-500" />
+        </div>
+        <div>
+          <label for="month" class="block text-gray-700 font-semibold mb-1">Month</label>
+          <select id="month" name="month" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm transition-all duration-200 focus:border-blue-500">
+            {% set month_names = ['January','February','March','April','May','June','July','August','September','October','November','December'] %}
+            {% for i in range(1, 13) %}
+              <option value="{{ i }}" {% if month == i %}selected{% endif %}>{{ month_names[i-1] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="flex-1">
+          <label for="staff_id" class="block text-gray-700 font-semibold mb-1">Select Staff</label>
+          <select id="staff_id" name="staff_id" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm transition-all duration-200 focus:border-blue-500">
+            <option value="">-- Select Staff --</option>
+            {% for s in staff_list %}
+              <option value="{{ s.id }}" {% if selected_staff and selected_staff.id == s.id %}selected{% endif %}>{{ s.name }} ({{ s.role }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-2 rounded-lg shadow transition-all duration-200 text-lg transform hover:scale-105 hover:shadow-xl focus:scale-105 focus:shadow-xl">View</button>
+      </form>
+      {% if selected_staff %}
+      <form method="post">
+        <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white mb-6">
+          <table class="min-w-full text-base text-gray-800">
+            <thead class="bg-blue-100">
+              <tr>
+                <th class="px-4 py-3 text-left font-bold">Date</th>
+                <th class="px-4 py-3 text-left font-bold">Day</th>
+                <th class="px-4 py-3 text-center font-bold">Status</th>
+                <th class="px-4 py-3 text-left font-bold">Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in calendar_days %}
+              <tr class="even:bg-blue-50 hover:bg-blue-100 transition-all">
+                <td class="px-4 py-3">{{ d.date.strftime('%Y-%m-%d') }}</td>
+                <td class="px-4 py-3">{{ d.date.strftime('%A') }}</td>
+                <td class="px-4 py-3 text-center">
+                  {% if d.status == 'Holiday' %}
+                    <span class="inline-block bg-gray-300 text-gray-800 rounded px-3 py-1 text-xs font-semibold">Holiday</span>
+                  {% elif d.status == 'GovHoliday' %}
+                    <span class="inline-block bg-yellow-200 text-yellow-900 rounded px-3 py-1 text-xs font-semibold">GovHoliday</span>
+                  {% else %}
+                    <select name="status_{{ d.date }}" class="px-3 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-400 focus:outline-none shadow-sm">
+                      <option value="Present" {% if attendance_map[d.date] == 'Present' %}selected{% endif %}>Present</option>
+                      <option value="Absent" {% if attendance_map[d.date] == 'Absent' %}selected{% endif %}>Absent</option>
+                      <option value="Leave" {% if attendance_map[d.date] == 'Leave' %}selected{% endif %}>Leave</option>
+                    </select>
+                  {% endif %}
+                </td>
+                <td class="px-4 py-3">{{ d.reason }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow transition-all duration-200 text-lg transform hover:scale-105 hover:shadow-xl focus:scale-105 focus:shadow-xl">Save Attendance</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %} 
